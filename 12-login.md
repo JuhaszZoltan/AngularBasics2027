@@ -598,4 +598,4 @@ A `provideHttpClientTesting()` a `provideHttpClient(…)` **után** áll. Fordí
 
 **Megoldás a „Döntsd el” részhez:** 1. Angular, 2. szerver, 3. szerver, 4. mindkettő, de a felhasználó az Angulartól tudja meg.
 
-**Továbbolvasás:** [Interceptors](https://angular.dev/guide/http/interceptors), [Control route access with guards](https://angular.dev/guide/routing/route-guards), [Security](https://angular.dev/best-practices/security) (angular.dev), [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies) (MDN)
+**Továbbolvasás:** [Interceptors](https://angular.dev/guide/http/interceptors), [Control route access with guards](https://angular.dev/guide/routing/route-guards), [Security](https://angular.dev/best-practices/security) (angular.dev), [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) (MDN)

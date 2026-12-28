@@ -8,7 +8,7 @@ Az oldal tetejére fejléc is kerül, benne a számlálóval. Ez elsőre aprós�
 
 **Ismétlés, ha kell:**
 
-- függőséginjektálás .NET-ben, ha ott már találkoztál vele: [Dependency injection](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection) (Microsoft Learn)
+- függőséginjektálás .NET-ben, ha ott már találkoztál vele: [Dependency injection](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview) (Microsoft Learn)
 - `localStorage`: [Window: localStorage property](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) (MDN)
 - JSON: [JSON.stringify()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) (MDN)
 - Bootstrap: [Navbar](https://getbootstrap.com/docs/5.3/components/navbar/)

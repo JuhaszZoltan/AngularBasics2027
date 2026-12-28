@@ -210,7 +210,7 @@ Ugyanaz a kilenc teszt a `server.mjs`-sel és az ASP.NET Core-ral is zöld. A k�
 
 ## 13.6. Ha a két szerver külön marad: CORS
 
-Van, hogy az API máshol lakik, például `api.pelda.hu`, az alkalmazás pedig a `pelda.hu` címen. Nyisd meg a Kölcsönkamrát az `ng serve`-vel, és írd be a böngésző konzoljába:
+Van, hogy az API máshol lakik, például `api.example.com`, az alkalmazás pedig az `app.example.com` címen. Nyisd meg a Kölcsönkamrát az `ng serve`-vel, és írd be a böngésző konzoljába:
 
 ```js
 await fetch('http://localhost:3000/api/items');
@@ -228,7 +228,7 @@ Engedélyt mindig a **szerver** ad, az Angular oldalán nincs mit javítani. ASP
 
 ```csharp
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
-    .WithOrigins("https://pelda.hu")
+    .WithOrigins("https://app.example.com")
     .AllowAnyHeader()
     .AllowAnyMethod()));
 ```
