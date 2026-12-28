@@ -1,0 +1,35 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  --shop-blue: #1f3f94;
+  --shop-dark: #16306f;
+  --shop-pale: #eaf0fb;
+  --bs-link-color-rgb: 31, 63, 148;
+  --bs-link-hover-color-rgb: 22, 48, 111;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--shop-blue);
+  --bs-btn-border-color: var(--shop-blue);
+  --bs-btn-hover-bg: var(--shop-dark);
+  --bs-btn-hover-border-color: var(--shop-dark);
+  --bs-btn-active-bg: var(--shop-dark);
+  --bs-btn-active-border-color: var(--shop-dark);
+  --bs-btn-disabled-bg: var(--shop-blue);
+  --bs-btn-disabled-border-color: var(--shop-blue);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--shop-blue);
+  --bs-btn-border-color: var(--shop-blue);
+  --bs-btn-hover-bg: var(--shop-blue);
+  --bs-btn-hover-border-color: var(--shop-blue);
+  --bs-btn-active-bg: var(--shop-blue);
+  --bs-btn-active-border-color: var(--shop-blue);
+}
+
+.mug-image {
+  background: var(--shop-pale);
+  border-radius: var(--bs-border-radius);
+  object-fit: contain;
+}

@@ -1,0 +1,58 @@
+<div class="card bg-body-tertiary">
+  <div class="card-body">
+    <label class="form-label" for="coupon">Kupon</label>
+    <div class="input-group">
+      <input
+        #couponBox
+        id="coupon"
+        type="text"
+        class="form-control"
+        autocomplete="off"
+        (keydown.enter)="$event.preventDefault(); couponEntered.emit(couponBox.value)"
+      />
+      <button
+        type="button"
+        class="btn btn-outline-primary"
+        (click)="couponEntered.emit(couponBox.value)"
+      >
+        Beváltom
+      </button>
+    </div>
+    @if (quote()?.couponProblem; as problem) {
+      <p class="text-danger mb-0" role="alert">{{ problem }}</p>
+    }
+
+    @if (quote(); as quote) {
+      <dl class="row mt-3 mb-0">
+        <dt class="col-7 fw-normal">Részösszeg</dt>
+        <dd class="col-5 text-end">{{ quote.subtotal | number }} Ft</dd>
+        @if (quote.discount > 0) {
+          <dt class="col-7 fw-normal text-nowrap">Kedvezmény ({{ quote.discountPercent }}%)</dt>
+          <dd class="col-5 text-end">−{{ quote.discount | number }} Ft</dd>
+        }
+        <dt class="col-7 fw-normal">Szállítás</dt>
+        <dd class="col-5 text-end">
+          {{ quote.shipping === 0 ? 'ingyenes' : (quote.shipping | number) + ' Ft' }}
+        </dd>
+        <dt class="col-6 fs-5">Fizetendő</dt>
+        <dd id="total" class="col-6 fs-5 fw-bold text-end">{{ quote.total | number }} Ft</dd>
+      </dl>
+    } @else if (calculating()) {
+      <p class="mt-3" role="status">Számolom az árat…</p>
+    }
+
+    <p class="text-body-secondary">
+      @if (quote(); as quote) {
+        {{ quote.freeShippingFrom | number }} Ft-tól ingyen szállítunk.
+      }
+      Fizetés átvételkor.
+    </p>
+    <button
+      type="submit"
+      class="btn btn-primary w-100"
+      [disabled]="submitting() || quote() === undefined"
+    >
+      Megrendelem, fizetési kötelezettséggel
+    </button>
+  </div>
+</div>

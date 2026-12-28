@@ -1,0 +1,74 @@
+@MugShop.Server_HostAddress = https://localhost:7032
+
+### Az összes bögre
+GET {{MugShop.Server_HostAddress}}/api/products
+
+### Egy bögre
+GET {{MugShop.Server_HostAddress}}/api/products/6
+
+### Nincs ilyen bögre: 404
+GET {{MugShop.Server_HostAddress}}/api/products/99
+
+### Árajánlat kuponnal
+POST {{MugShop.Server_HostAddress}}/api/quotes
+Content-Type: application/json
+
+{
+  "items": [{ "productId": 1, "quantity": 2 }, { "productId": 7, "quantity": 1 }],
+  "couponCode": "TEA10"
+}
+
+### Lejárt kupon: 200, de nincs kedvezmény
+POST {{MugShop.Server_HostAddress}}/api/quotes
+Content-Type: application/json
+
+{
+  "items": [{ "productId": 1, "quantity": 2 }],
+  "couponCode": "NYAR20"
+}
+
+### Negatív darabszám: 400
+POST {{MugShop.Server_HostAddress}}/api/quotes
+Content-Type: application/json
+
+{
+  "items": [{ "productId": 1, "quantity": -5 }]
+}
+
+### Hiányos űrlap: 400, mezőnként egy üzenettel
+POST {{MugShop.Server_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "items": [{ "productId": 1, "quantity": 1 }],
+  "postalCode": "310",
+  "email": "teri"
+}
+
+### Átírt végösszeg: 409
+POST {{MugShop.Server_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "items": [{ "productId": 7, "quantity": 1 }],
+  "expectedTotal": 1,
+  "customerName": "Teás Teri",
+  "email": "teri@example.com",
+  "postalCode": "3100",
+  "city": "Salgótarján",
+  "address": "Forrás út 4."
+}
+
+### Jó rendelés: 201. Másodszorra 409, mert ebből a bögréből egy van.
+POST {{MugShop.Server_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "items": [{ "productId": 6, "quantity": 1 }],
+  "expectedTotal": 6080,
+  "customerName": "Teás Teri",
+  "email": "teri@example.com",
+  "postalCode": "3100",
+  "city": "Salgótarján",
+  "address": "Forrás út 4."
+}

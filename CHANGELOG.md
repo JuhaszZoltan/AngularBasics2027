@@ -7,6 +7,9 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintájá
 ### Új
 
 - 14.3. Frontend vagy backend? Három kérdés, amely eldönti, melyik oldalra való egy szabály, és egy kipróbálható példa
+- 15. Webshop: Angular és ASP.NET Core Web API egy projektben, a Visual Studio sablonjából; oldaltérkép, drótváz, látványterv, ERD, SQLite, és minden szabálynál a döntés, hogy a böngészőben vagy a szerveren van-e a helye
+- 16. A webshop tesztelése: xUnit, Endpoints Explorer és `.http` fájl, Selenium
+- `webshop` mappa: a két fejezet fájljai
 
 ## [0.14.0] – 2026-12-28
 

@@ -2,7 +2,7 @@
 
 Magyar nyelvű jegyzet az Angular 22-höz, teljesen kezdőknek: olyanoknak, akik HTML-t, CSS-t és JavaScriptet már tanultak, de frontend keretrendszert még soha nem használtak. TypeScriptből nem kell előismeret.
 
-A jegyzet végéig egyetlen alkalmazás épül, a **Kölcsönkamra**: egy ház közös polca, ahonnan létrát, gofrisütőt vagy sátrat lehet kölcsönözni.
+A 0–14. fejezetben egyetlen alkalmazás épül, a **Kölcsönkamra**: egy ház közös polca, ahonnan létrát, gofrisütőt vagy sátrat lehet kölcsönözni. A 15–16. fejezet egy kis webshop, a **Bögrebolt**, ASP.NET Core szerverrel: annak szól, aki C#-ban is ír szervert.
 
 ![A Kölcsönkamra](img/ch05.png)
 
@@ -13,7 +13,7 @@ Legfrissebb verzió: https://github.com/JuhaszZoltan/AngularBasics2027/releases/
 A kiadás oldaláról letölthető:
 
 - a teljes jegyzet PDF-ben (`AngularBasicsNotes…`),
-- a gyakorló szerver egy zipben (`AngularBasicsFiles…`): a 7. fejezettől kell, a 13. fejezethez ugyanez ASP.NET Core-ban is benne van.
+- a gyakorló szerver és a webshop fájljai egy zipben (`AngularBasicsFiles…`): a szerver a 7. fejezettől kell, a webshop a 15.-hez.
 
 ## Fejezetek
 
@@ -34,8 +34,10 @@ A kiadás oldaláról letölthető:
 | 12 | [Belépés](12-login.md) | token, interceptor, útvonalőr, `401` és `403` | lektorálásra vár |
 | 13 | [Kiadás](13-release.md) | `ng build`, fallback, ASP.NET Core, CORS | lektorálásra vár |
 | 14 | [Saját projekt](14-your-own-project.md) | terv, frontend vagy backend, sorrend, hibakeresés, ellenőrzőlista | lektorálásra vár |
+| 15 | [Webshop: Angular és ASP.NET Core együtt](15-webshop.md) | oldaltérkép, drótváz, ERD, SQLite, kosár, rendelés, készlet | lektorálásra vár |
+| 16 | [A webshop tesztelése](16-webshop-tests.md) | xUnit, Endpoints Explorer, Selenium | lektorálásra vár |
 
-A 7. fejezettől egy kis gyakorló szerver is kell: [server/server.mjs](server/server.mjs). Telepíteni nem kell hozzá semmit. A 13. fejezethez ugyanez ASP.NET Core-ban is megvan: [server/ShareShedApi](server/ShareShedApi) (.NET 10).
+A 7. fejezettől egy kis gyakorló szerver is kell: [server/server.mjs](server/server.mjs). Telepíteni nem kell hozzá semmit. A 13. fejezethez ugyanez ASP.NET Core-ban is megvan: [server/ShareShedApi](server/ShareShedApi) (.NET 10). A 15–16. fejezet fájljai: [webshop](webshop).
 
 A jegyzet az Angular **22.3**-as változatával készült. Minden kódrészlet lefordított, böngészőben kipróbált programból származik.
 
@@ -43,9 +45,10 @@ A jegyzet az Angular **22.3**-as változatával készült. Minden kódrészlet l
 
 | Hely | Mi van benne? |
 |---|---|
-| `00-….md` – `14-….md` | a fejezetek |
+| `00-….md` – `16-….md` | a fejezetek |
 | `img` | képernyőképek és ábrák |
 | `server` | a gyakorló szerver (`server.mjs`) és az ASP.NET Core-os változata (`ShareShedApi`) |
+| `webshop` | a 15–16. fejezet webshopjának fájljai |
 | `tools` | a PDF elkészítése |
 
 ## A PDF elkészítése
@@ -61,7 +64,7 @@ Az eredmény az `angular-basics.pdf`: minden fejezet egy fájlban, borítóval.
 ## Verziószámozás
 
 - **1.0:** minden fejezet kész és lektorált.
-- **0.N:** N a legutolsó kész fejezet sorszáma. A 0.14 a 0–14. fejezetet tartalmazza.
+- **0.N:** N a legutolsó kész fejezet sorszáma. A 0.16 a 0–16. fejezetet tartalmazza.
 - **0.N.x:** javítás a meglévő fejezetekben.
 
 ## Közreműködők

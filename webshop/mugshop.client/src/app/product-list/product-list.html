@@ -1,0 +1,32 @@
+<h1>Bögrék</h1>
+
+<app-product-filter
+  class="d-block mb-4"
+  [categories]="categories()"
+  [(query)]="query"
+  [(category)]="category"
+  [(order)]="order"
+/>
+
+@if (store.loading()) {
+  <p role="status">Töltöm a bögréket…</p>
+} @else if (store.error()) {
+  <div class="alert alert-danger" role="alert">
+    <p>A bolt most nem érhető el. Próbáld meg egy perc múlva.</p>
+    <button type="button" class="btn btn-outline-danger" (click)="store.reload()">Újra</button>
+  </div>
+} @else {
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+    @for (product of visibleProducts(); track product.id) {
+      <div class="col">
+        <app-product-card
+          [product]="product"
+          [canAdd]="cart.quantityOf(product.id) < cart.maxQuantity(product)"
+          (added)="cart.add(product)"
+        />
+      </div>
+    } @empty {
+      <p class="col">Ilyen bögrénk nincs.</p>
+    }
+  </div>
+}

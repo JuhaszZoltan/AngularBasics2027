@@ -1,0 +1,30 @@
+<div class="row g-3 align-items-center py-3 border-bottom">
+  <div class="col-3 col-md-2">
+    <img class="mug-image w-100 p-1" height="70" alt="" [src]="'mugs/' + line().product.image" />
+  </div>
+  <div class="col-9 col-md-4">
+    <a [routerLink]="['/products', line().product.id]">{{ line().product.name }}</a>
+    <div class="text-body-secondary">{{ line().product.price | number }} Ft / db</div>
+    @if (line().quantity > line().product.stock) {
+      <div class="text-danger">Ennyi nincs, a készlet: {{ line().product.stock }} db.</div>
+    }
+  </div>
+  <div class="col-4 col-md-2">
+    <input
+      #quantityBox
+      type="number"
+      class="form-control"
+      min="1"
+      [attr.aria-label]="line().product.name + ', darab'"
+      [max]="max()"
+      [value]="line().quantity"
+      (change)="change(quantityBox)"
+    />
+  </div>
+  <div class="col-4 col-md-2 text-end fw-semibold">
+    {{ line().product.price * line().quantity | number }} Ft
+  </div>
+  <div class="col-4 col-md-2 text-end">
+    <button type="button" class="btn btn-outline-primary" (click)="removed.emit()">Törlés</button>
+  </div>
+</div>

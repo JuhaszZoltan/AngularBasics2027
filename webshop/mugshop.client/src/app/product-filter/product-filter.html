@@ -1,0 +1,50 @@
+<div class="row g-3 align-items-end">
+  <div class="col-lg-5">
+    <label class="form-label" for="query">Keresés</label>
+    <input
+      #searchBox
+      id="query"
+      type="search"
+      class="form-control"
+      placeholder="például: zománc"
+      [value]="query()"
+      (input)="query.set(searchBox.value)"
+    />
+  </div>
+  <div class="col-lg-auto">
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Szűrés kategóriára">
+      <button
+        type="button"
+        class="btn btn-outline-primary"
+        [class.active]="category() === null"
+        (click)="category.set(null)"
+      >
+        Mind
+      </button>
+      @for (option of categories(); track option) {
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          [class.active]="category() === option"
+          (click)="category.set(option)"
+        >
+          {{ option }}
+        </button>
+      }
+    </div>
+  </div>
+  <div class="col-lg">
+    <label class="form-label" for="order">Rendezés</label>
+    <select
+      #orderBox
+      id="order"
+      class="form-select"
+      [value]="order()"
+      (change)="selectOrder(orderBox.value)"
+    >
+      <option value="name">Név szerint</option>
+      <option value="cheapest">Olcsók elöl</option>
+      <option value="dearest">Drágák elöl</option>
+    </select>
+  </div>
+</div>

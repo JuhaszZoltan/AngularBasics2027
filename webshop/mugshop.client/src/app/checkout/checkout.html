@@ -1,0 +1,89 @@
+<h1>Pénztár</h1>
+
+@if (message(); as text) {
+  <div class="alert alert-warning" role="alert">{{ text }}</div>
+}
+@if (quoteResource.error(); as error) {
+  <div class="alert alert-danger" role="alert">
+    {{ describeError(error) }}
+    <a class="alert-link me-2" routerLink="/cart">Vissza a kosárhoz</a>
+    <button type="button" class="btn btn-outline-danger btn-sm" (click)="quoteResource.reload()">
+      Újra
+    </button>
+  </div>
+}
+
+<form [formRoot]="checkoutForm" class="row g-4">
+  <div class="col-lg-8">
+    <div class="mb-3">
+      <label class="form-label" for="customerName">Név</label>
+      <input
+        id="customerName"
+        type="text"
+        class="form-control"
+        autocomplete="name"
+        [formField]="checkoutForm.customerName"
+      />
+      <app-field-errors [field]="checkoutForm.customerName" />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="email">E-mail</label>
+      <input
+        id="email"
+        type="email"
+        class="form-control"
+        autocomplete="email"
+        [formField]="checkoutForm.email"
+      />
+      <app-field-errors [field]="checkoutForm.email" />
+    </div>
+
+    <div class="row">
+      <div class="col-4 mb-3">
+        <label class="form-label" for="postalCode">Irányítószám</label>
+        <input
+          id="postalCode"
+          type="text"
+          inputmode="numeric"
+          class="form-control"
+          autocomplete="postal-code"
+          [formField]="checkoutForm.postalCode"
+        />
+        <app-field-errors [field]="checkoutForm.postalCode" />
+      </div>
+      <div class="col-8 mb-3">
+        <label class="form-label" for="city">Település</label>
+        <input
+          id="city"
+          type="text"
+          class="form-control"
+          autocomplete="address-level2"
+          [formField]="checkoutForm.city"
+        />
+        <app-field-errors [field]="checkoutForm.city" />
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="address">Utca, házszám</label>
+      <input
+        id="address"
+        type="text"
+        class="form-control"
+        autocomplete="street-address"
+        [formField]="checkoutForm.address"
+      />
+      <app-field-errors [field]="checkoutForm.address" />
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <app-order-summary
+      [quote]="quote()"
+      [calculating]="quoteResource.isLoading()"
+      [submitting]="checkoutForm().submitting()"
+      (couponEntered)="couponCode.set($event)"
+    />
+  </div>
+</form>

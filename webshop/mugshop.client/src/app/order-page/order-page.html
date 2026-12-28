@@ -1,0 +1,47 @@
+<div class="col-lg-7 mx-auto">
+  @if (orderResource.isLoading()) {
+    <p role="status">Töltöm a rendelést…</p>
+  } @else if (orderResource.hasValue()) {
+    @let order = orderResource.value();
+
+    <h1>Köszönjük a rendelést!</h1>
+    <p class="lead">
+      A rendelésed azonosítója: <strong id="order-code">{{ order.code }}</strong>. Mentsd el az
+      oldal címét, ezen bármikor visszanézheted.
+    </p>
+    <p class="text-body-secondary">Leadva: {{ order.createdAt | date: 'longDate' }}</p>
+
+    <ul class="list-group">
+      @for (item of order.items; track item.name) {
+        <li class="list-group-item d-flex justify-content-between">
+          <span>{{ item.quantity }} × {{ item.name }}</span>
+          <span>{{ item.quantity * item.unitPrice | number }} Ft</span>
+        </li>
+      }
+      @if (order.discount > 0) {
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Kedvezmény</span>
+          <span>−{{ order.discount | number }} Ft</span>
+        </li>
+      }
+      <li class="list-group-item d-flex justify-content-between">
+        <span>Szállítás</span>
+        <span>{{ order.shipping | number }} Ft</span>
+      </li>
+      <li class="list-group-item d-flex justify-content-between fs-5 fw-bold">
+        <span>Fizetendő átvételkor</span>
+        <span>{{ order.total | number }} Ft</span>
+      </li>
+    </ul>
+  } @else if (orderResource.statusCode() === 404) {
+    <h1>Nincs ilyen rendelés</h1>
+    <p>Nézd meg, pontosan másoltad-e be a címet.</p>
+  } @else {
+    <h1>A rendelés most nem érhető el</h1>
+    <button type="button" class="btn btn-outline-danger" (click)="orderResource.reload()">
+      Újra
+    </button>
+  }
+
+  <p class="mt-4"><a routerLink="/">Vissza a bögrékhez</a></p>
+</div>

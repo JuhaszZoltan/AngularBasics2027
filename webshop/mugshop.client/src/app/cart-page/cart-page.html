@@ -1,0 +1,52 @@
+<h1>Kosár</h1>
+
+@if (cart.discontinued().length > 0) {
+  <div class="alert alert-warning" role="alert">
+    A kosaradban olyan bögre is van, amelyet már nem árulunk.
+    <button
+      type="button"
+      class="btn btn-outline-secondary btn-sm"
+      (click)="cart.removeDiscontinued()"
+    >
+      Kiveszem
+    </button>
+  </div>
+}
+
+@if (store.loading()) {
+  <p role="status">Töltöm a kosarat…</p>
+} @else if (store.error()) {
+  <div class="alert alert-danger" role="alert">
+    A bolt most nem érhető el.
+    <button type="button" class="btn btn-outline-danger btn-sm" (click)="store.reload()">
+      Újra
+    </button>
+  </div>
+} @else if (cart.count() === 0) {
+  <p>A kosarad üres. <a routerLink="/">Nézz körül a bögrék között!</a></p>
+} @else if (cart.lines().length > 0) {
+  <div class="row g-4">
+    <div class="col-lg-8">
+      @for (line of cart.lines(); track line.product.id) {
+        <app-cart-row
+          [line]="line"
+          [max]="cart.maxQuantity(line.product)"
+          (quantityChanged)="cart.setQuantity(line.product, $event)"
+          (removed)="cart.remove(line.product.id)"
+        />
+      }
+    </div>
+    <div class="col-lg-4">
+      <div class="card bg-body-tertiary">
+        <div class="card-body">
+          <p class="d-flex justify-content-between fs-5 fw-bold">
+            <span>Részösszeg</span>
+            <span>{{ cart.subtotal() | number }} Ft</span>
+          </p>
+          <p class="text-body-secondary">A szállítást és a kupont a pénztárnál számoljuk hozzá.</p>
+          <a class="btn btn-primary w-100" routerLink="/checkout">Tovább a pénztárhoz</a>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -116,6 +116,8 @@ Indítsd újra a szervert. Ilyenkor minden adat visszaáll, ezért a nulla forin
 
 **A saját tervedben** írd oda minden szabály mellé, melyik oldalra kerül. A Növényőrzőben például a szomjas növényeket a böngésző válogatja előre, azt viszont, hogy egy növényt ma már meglocsoltak-e, a szerver dönti el. Ezért van ott a végpontok táblázatában a `409`.
 
+**Egy egész alkalmazáson** a [15. fejezet](15-webshop.md) viszi végig ugyanezt a három kérdést: egy webshop kosarán, kuponján és készletén, ASP.NET Core szerverrel.
+
 ## 14.4. Milyen sorrendben?
 
 Ne réteg szerint haladj (előbb az összes oldal, utána az összes kérés), hanem **szeletenként**: minden lépés végén legyen valami, ami működik és megmutatható. Minden lépés egy commit.
@@ -207,6 +209,7 @@ Három perc elég, ebben a sorrendben: kinek és mire jó, a fő út élőben, a
 
 | Merre? | Mikor érdemes? |
 |---|---|
+| [15. fejezet: webshop](15-webshop.md) | Ha a szervert is te írod, C#-ban. |
 | [Angular tutorials](https://angular.dev/tutorials) | Ha más feladaton is kipróbálnád ugyanezt. |
 | **RxJS** | Ha egy meglévő projektben dolgozol. Régebbi Angular-kódban mindenhol ott van. |
 | **Angular Material**, **CDK** | Ha a Bootstrap helyett Angularhoz készült komponenseket szeretnél (párbeszédablak, dátumválasztó). |

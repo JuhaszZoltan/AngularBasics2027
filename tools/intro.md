@@ -26,10 +26,10 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 **Kinek szól?** Annak, aki HTML-t, CSS-t és JavaScriptet már tanult, de frontend keretrendszert még soha nem használt. TypeScriptből nem kell előismeret, a 2. fejezet a JavaScriptre építve vezeti be.
 
-**Hogyan épül fel?** Végig egyetlen alkalmazás készül, a **Kölcsönkamra**: egy ház közös polca, ahonnan létrát, gofrisütőt vagy sátrat lehet kölcsönözni. Minden fejezet az előző végéről folytatja, ezért érdemes sorban haladni.
+**Hogyan épül fel?** Végig egyetlen alkalmazás készül, a **Kölcsönkamra**: egy ház közös polca, ahonnan létrát, gofrisütőt vagy sátrat lehet kölcsönözni. Minden fejezet az előző végéről folytatja, ezért érdemes sorban haladni. A 15–16. fejezet külön projekt annak, aki C#-ban is ír szervert: a **Bögrebolt**, egy webshop ASP.NET Core Web API-val, SQLite-tal és tesztekkel.
 
 {{chapters}}
 
-**A gyakorló szerver.** A 7. fejezettől egy kis szerver is kell, a 13. fejezethez pedig ugyanez ASP.NET Core-ban. Mindkettő letölthető **AngularBasicsFiles2027** néven, a [legfrissebb kiadás](https://github.com/JuhaszZoltan/AngularBasics2027/releases/latest) oldaláról.
+**A letölthető fájlok.** A 7. fejezettől egy kis szerver is kell, a 13. fejezethez pedig ugyanez ASP.NET Core-ban. A 15. fejezethez a webshop fájljai kellenek. Mindegyik letölthető **AngularBasicsFiles2027** néven, a [legfrissebb kiadás](https://github.com/JuhaszZoltan/AngularBasics2027/releases/latest) oldaláról.
 
 **Változatok.** A jegyzet az Angular **22.3**-as változatával készült. Minden kódrészlet lefordított, böngészőben kipróbált programból származik.

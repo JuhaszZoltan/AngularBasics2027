@@ -1,0 +1,33 @@
+<nav class="navbar" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/">Bögrebolt</a>
+    <ul class="nav nav-underline me-auto">
+      <li class="nav-item">
+        <a
+          class="nav-link text-reset"
+          routerLink="/"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Bögrék
+        </a>
+      </li>
+    </ul>
+    <ul class="nav nav-underline">
+      <li class="nav-item">
+        <a
+          class="nav-link text-reset"
+          routerLink="/cart"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+        >
+          Kosár
+          @if (cart.count() > 0) {
+            <span class="badge rounded-pill text-bg-warning">{{ cart.count() }}</span>
+          }
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
