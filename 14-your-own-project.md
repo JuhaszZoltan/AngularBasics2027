@@ -77,7 +77,7 @@ A Kölcsönkamrában ez így alakult:
 |---|---|---|
 | szűrés kategóriára, keresés | böngésző | a tárgyak már ott vannak, csak a látvány változik |
 | „Elvihető: 6 / 8” | böngésző | a betöltött listából kiszámolható |
-| elvihető-e még a tárgy | szerver | csak ő tudja, hogy közben más elvitte-e |
+| elvihető-e még a tárgy | mindkettő | a böngésző elrejti a gombot, de csak a szerver tudja, hogy közben más elvitte-e |
 | meddig szól a kölcsönzés | szerver | különben bárki adhatna magának egy évet |
 | van-e már ilyen nevű tárgy | szerver | az ellenőrzés és a mentés között más is felvehet egyet |
 | a név legalább 3 betű | mindkettő | a böngésző segít, a szerver véd |
@@ -85,11 +85,13 @@ A Kölcsönkamrában ez így alakult:
 
 **A „mindkettő” nem fölösleges ismétlés.** A két ellenőrzésnek más a feladata. Az űrlapé az, hogy a felhasználó rögtön megtudja, mit javítson. A szerveré az, hogy hibás adat semmilyen úton ne kerüljön be. Ha csak az egyikre van időd, a szerveré legyen az.
 
-**A válasz az adat mennyiségétől is függ.** Nyolc tárgyat letöltesz, és a böngészőben szűrsz. Tízezret már nem töltesz le: ott a szűrés és a lapozás is a szerverre kerül, például `GET /api/items?category=tool&page=2` formában. A logika ugyanaz, csak a helye más.
+A 8. fejezetben a 14 napos szabályt mégis kivettük a böngészőből. Ott a böngésző **döntött** volna, itt csak előre szól. Ára ennek is van: ha a 2000 forintos alsó határból 3000 lesz, két helyen kell átírni.
+
+**A válasz az adat mennyiségétől is függ.** Nyolc tárgyat letöltesz, és a böngészőben szűrsz. Tízezret már nem töltesz le: ott a szűrés és a lapozás is a szerverre kerül, például `GET /api/items?category=tool&page=2` formában. A logika ugyanaz, csak a helye más. (A gyakorló szerver a `category` szűrést már tudja, a lapozást nem.)
 
 ### Próbáld ki: egy szabály rossz helyen
 
-A 9. fejezet szerint szerszámot csak legalább 2000 forint kaucióval lehet felvenni. Ezt azonban csak az űrlap tudja. Indítsd el a szervert belépés nélkül (`node server/server.mjs`), mellette az `ng serve`-et, nyisd meg a Kölcsönkamrát, és írd be a böngésző konzoljába:
+A 9. fejezet szerint szerszámot csak legalább 2000 forint kaucióval lehet felvenni. Ezt azonban csak az űrlap tudja. Indítsd el a szervert belépés nélkül (`node server/server.mjs`), mellette az `ng serve`-et, nyisd meg a Kölcsönkamrát, és másold be a böngésző konzoljába. Ha a konzol nem engedi a beillesztést, előbb a saját üzenete szerint engedélyezd.
 
 ```js
 const response = await fetch('/api/items', {
@@ -97,10 +99,10 @@ const response = await fetch('/api/items', {
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ name: 'Ingyen fúró', description: '', category: 'tool', deposit: 0 }),
 });
-response.status;
+await response.json();
 ```
 
-Az eredmény `201`. Frissítsd az oldalt: a nulla forintos fúró ott van a polcon, pedig az űrlap sosem engedte volna.
+A válasz az új tárgy, saját azonosítóval. Frissítsd az oldalt: a nulla forintos fúró ott van a polcon, pedig az űrlap sosem engedte volna.
 
 Az első kérdés szerint ez a szabály a szerverre való. A `server.mjs` `validate` függvényében a kaució ellenőrzése után írd be:
 
@@ -110,7 +112,7 @@ if (data?.category === 'tool' && data.deposit < 2000) {
 }
 ```
 
-Indítsd újra a szervert, és ismételd meg a kérést: most `400` a válasz. Az űrlapon a szabály maradhat, ott továbbra is hasznos.
+Indítsd újra a szervert. Ilyenkor minden adat visszaáll, ezért a nulla forintos fúró eltűnik. Ismételd meg a kérést: a válaszban most ez áll: `"errors": { "deposit": "Szerszámnál legalább 2000 Ft a kaució." }`. Ha helyette a névre panaszkodik, a szerver még a régi. Az űrlapon a szabály maradhat, ott továbbra is hasznos.
 
 **A saját tervedben** írd oda minden szabály mellé, melyik oldalra kerül. A Növényőrzőben például a szomjas növényeket a böngésző válogatja előre, azt viszont, hogy egy növényt ma már meglocsoltak-e, a szerver dönti el. Ezért van ott a végpontok táblázatában a `409`.
 
