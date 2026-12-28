@@ -2,6 +2,12 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintáját követi. A verziószám második tagja a legutolsó kész fejezet sorszáma.
 
+## [Kiadatlan]
+
+### Új
+
+- 14.3. Frontend vagy backend? Három kérdés, amely eldönti, melyik oldalra való egy szabály, és egy kipróbálható példa
+
 ## [0.14.0] – 2026-12-28
 
 Az első kiadás: a teljes jegyzet, a 0–14. fejezet. A fejezetek lektorálásra várnak.
@@ -15,4 +21,5 @@ Az első kiadás: a teljes jegyzet, a 0–14. fejezet. A fejezetek lektorálásr
 - 12–14. Belépés, kiadás, saját projekt
 - Gyakorló szerver a 7. fejezettől: `server.mjs` (Node.js, telepíteni nem kell hozzá semmit), és ugyanez ASP.NET Core-ban (`ShareShedApi`, .NET 10)
 
+[Kiadatlan]: https://github.com/JuhaszZoltan/AngularBasics2027/compare/v0.14.0...main
 [0.14.0]: https://github.com/JuhaszZoltan/AngularBasics2027/releases/tag/v0.14.0

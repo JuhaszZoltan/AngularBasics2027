@@ -61,7 +61,60 @@ Nézd át mezőnként: mi lehet `null`? Mi az, amit a szerver ad, és mi az, ami
 
 **4. Az állapot helye.** Mi az, amit több oldal is használ? Az service-be megy. Mi az, amit egyetlen komponens? Az maradjon ott. A keresőszó például a listáé, a növények listája közös.
 
-## 14.3. Milyen sorrendben?
+## 14.3. Frontend vagy backend?
+
+A tervben szabályok is vannak: melyik növény szomjas, mikor nem lehet újra locsolni, milyen név fogadható el. A legtöbbjük mindkét oldalon megírható, Angularban is, a szerveren is. A kérdés ezért ritkán az, hogy hol **lehet**, inkább az, hogy hol **kell**. Három kérdés szinte mindig eldönti, ebben a sorrendben:
+
+1. **Baj lesz belőle, ha valaki megkerüli?** Akkor a szerveren a helye. Ami a böngészőben fut, azt a felhasználó átírhatja ([12.7. rész](12-login.md)).
+2. **Kell hozzá olyasmi, ami a böngészőben nincs meg?** Ilyen a többi felhasználó adata, a pillanatnyi állapot vagy egy titkos kulcs. Ez is a szerver dolga.
+3. **Csak az változik tőle, amit ez az egy felhasználó lát?** Szűrés, rendezés, kinyitott panel: maradjon a böngészőben. Azonnal reagál, és nem kell hozzá kérés.
+
+Ha ezek után is kétséges, válaszd a szervert. Ha egyszer mobilapp is készül ugyanahhoz az API-hoz, a szabályt nem kell újra megírni.
+
+A Kölcsönkamrában ez így alakult:
+
+| Logika | Hol van? | Miért ott? |
+|---|---|---|
+| szűrés kategóriára, keresés | böngésző | a tárgyak már ott vannak, csak a látvány változik |
+| „Elvihető: 6 / 8” | böngésző | a betöltött listából kiszámolható |
+| elvihető-e még a tárgy | szerver | csak ő tudja, hogy közben más elvitte-e |
+| meddig szól a kölcsönzés | szerver | különben bárki adhatna magának egy évet |
+| van-e már ilyen nevű tárgy | szerver | az ellenőrzés és a mentés között más is felvehet egyet |
+| a név legalább 3 betű | mindkettő | a böngésző segít, a szerver véd |
+| ki törölhet | mindkettő | a böngésző elrejti a gombot, a szerver dönt |
+
+**A „mindkettő” nem fölösleges ismétlés.** A két ellenőrzésnek más a feladata. Az űrlapé az, hogy a felhasználó rögtön megtudja, mit javítson. A szerveré az, hogy hibás adat semmilyen úton ne kerüljön be. Ha csak az egyikre van időd, a szerveré legyen az.
+
+**A válasz az adat mennyiségétől is függ.** Nyolc tárgyat letöltesz, és a böngészőben szűrsz. Tízezret már nem töltesz le: ott a szűrés és a lapozás is a szerverre kerül, például `GET /api/items?category=tool&page=2` formában. A logika ugyanaz, csak a helye más.
+
+### Próbáld ki: egy szabály rossz helyen
+
+A 9. fejezet szerint szerszámot csak legalább 2000 forint kaucióval lehet felvenni. Ezt azonban csak az űrlap tudja. Indítsd el a szervert belépés nélkül (`node server/server.mjs`), mellette az `ng serve`-et, nyisd meg a Kölcsönkamrát, és írd be a böngésző konzoljába:
+
+```js
+const response = await fetch('/api/items', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name: 'Ingyen fúró', description: '', category: 'tool', deposit: 0 }),
+});
+response.status;
+```
+
+Az eredmény `201`. Frissítsd az oldalt: a nulla forintos fúró ott van a polcon, pedig az űrlap sosem engedte volna.
+
+Az első kérdés szerint ez a szabály a szerverre való. A `server.mjs` `validate` függvényében a kaució ellenőrzése után írd be:
+
+```js
+if (data?.category === 'tool' && data.deposit < 2000) {
+  errors.deposit = 'Szerszámnál legalább 2000 Ft a kaució.';
+}
+```
+
+Indítsd újra a szervert, és ismételd meg a kérést: most `400` a válasz. Az űrlapon a szabály maradhat, ott továbbra is hasznos.
+
+**A saját tervedben** írd oda minden szabály mellé, melyik oldalra kerül. A Növényőrzőben például a szomjas növényeket a böngésző válogatja előre, azt viszont, hogy egy növényt ma már meglocsoltak-e, a szerver dönti el. Ezért van ott a végpontok táblázatában a `409`.
+
+## 14.4. Milyen sorrendben?
 
 Ne réteg szerint haladj (előbb az összes oldal, utána az összes kérés), hanem **szeletenként**: minden lépés végén legyen valami, ami működik és megmutatható. Minden lépés egy commit.
 
@@ -82,7 +135,7 @@ A belépés szándékosan nincs a listában. Ha kell, a legvégére hagyd ([12. 
 
 A 3. lépés azért van ilyen elöl, mert az a projekt lelke, és tiszta függvényként fél óra alatt megvan. Ha elfogy az időd, inkább az űrlap maradjon ki, mint ez.
 
-## 14.4. Honnan legyen API?
+## 14.5. Honnan legyen API?
 
 **Ha van saját backended**, azt használd, a [13.5. rész](13-release.md) táblázata megmutatja, hol szokott eltérni a két oldal. Először a végpontokat próbáld ki önmagukban, és csak utána kösd rá az Angulart. Különben minden hibánál két helyen kell keresned.
 
@@ -97,7 +150,7 @@ A 3. lépés azért van ilyen elöl, mert az a projekt lelke, és tiszta függv�
 
 Az adatok leállításkor elvesznek. Bemutatóhoz ez akár előny is: mindig ugyanonnan indulsz.
 
-## 14.5. Ha elakadsz
+## 14.6. Ha elakadsz
 
 Előbb derítsd ki, **melyik oldalon** van a baj, és csak utána olvasd a kódot.
 
@@ -117,7 +170,7 @@ Előbb derítsd ki, **melyik oldalon** van a baj, és csak utána olvasd a kódo
 
 Ha így sem megy, készíts egy új, üres komponenst, és tedd bele a hibás rész lehető legkisebb változatát. Az esetek felében közben meglesz a hiba. A többiben lesz egy húszsoros kódod, amellyel már lehet segítséget kérni.
 
-## 14.6. Kész van?
+## 14.7. Kész van?
 
 **Működik**
 
@@ -126,6 +179,7 @@ Ha így sem megy, készíts egy új, üres komponenst, és tedd bele a hibás r�
 - [ ] Ha menet közben leáll a szerver, minden oldal értelmes üzenetet ad, és van **Újra** gomb.
 - [ ] Az üres lista is mond valamit.
 - [ ] Küldés közben nem lehet kétszer kattintani.
+- [ ] Amelyik szabály megkerüléséből baj lehet, az a szerveren is megvan.
 
 **Használható**
 
@@ -147,7 +201,7 @@ Az utolsó pont a legszigorúbb teszt. Szinte mindig kiderül belőle valami.
 
 Három perc elég, ebben a sorrendben: kinek és mire jó, a fő út élőben, az érdekes szabály a kódban, egy hiba kezelése (állítsd le a szervert), végül mit csinálnál másképp. Az utolsót ne hagyd ki. Aki tudja, mi gyenge a munkájában, az érti a munkáját.
 
-## 14.7. Hogyan tovább?
+## 14.8. Hogyan tovább?
 
 | Merre? | Mikor érdemes? |
 |---|---|

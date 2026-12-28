@@ -33,7 +33,7 @@ A kiadás oldaláról letölthető:
 | 11 | [Teszt igazi böngészőben](11-browser-tests.md) | Playwright, lokátorok, saját tesztadat, Selenium | lektorálásra vár |
 | 12 | [Belépés](12-login.md) | token, interceptor, útvonalőr, `401` és `403` | lektorálásra vár |
 | 13 | [Kiadás](13-release.md) | `ng build`, fallback, ASP.NET Core, CORS | lektorálásra vár |
-| 14 | [Saját projekt](14-your-own-project.md) | terv, sorrend, hibakeresés, ellenőrzőlista | lektorálásra vár |
+| 14 | [Saját projekt](14-your-own-project.md) | terv, frontend vagy backend, sorrend, hibakeresés, ellenőrzőlista | lektorálásra vár |
 
 A 7. fejezettől egy kis gyakorló szerver is kell: [server/server.mjs](server/server.mjs). Telepíteni nem kell hozzá semmit. A 13. fejezethez ugyanez ASP.NET Core-ban is megvan: [server/ShareShedApi](server/ShareShedApi) (.NET 10).
 
