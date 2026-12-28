@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Kézi frissítés és állapotból rajzolt felület</title>
+<rect width="860" height="330" fill="#fff"/><defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b5ed7"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b35c00"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#146c43"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c636a"/></marker>
+</defs>
+<text x="200" y="30" font-size="18" fill="#212529" font-weight="600" text-anchor="middle">Keretrendszer nélkül</text>
+<text x="650" y="30" font-size="18" fill="#212529" font-weight="600" text-anchor="middle">Angularral</text>
+<rect x="110" y="50" width="180" height="50" rx="8" fill="#fff1dc" stroke="#b35c00" stroke-width="1.6"/>
+<text x="200.0" y="80.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Kattintás</text>
+<rect x="20" y="190" width="110" height="66" rx="8" fill="#f3f4f6" stroke="#5c636a" stroke-width="1.6"/>
+<text x="75.0" y="217.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Adat</text>
+<text x="75.0" y="239.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">átírod</text>
+<path d="M200 100 L75 186" fill="none" stroke="#b35c00" stroke-width="2" marker-end="url(#a)"/>
+<rect x="150" y="190" width="110" height="66" rx="8" fill="#f3f4f6" stroke="#5c636a" stroke-width="1.6"/>
+<text x="205.0" y="217.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Számláló</text>
+<text x="205.0" y="239.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">átírod</text>
+<path d="M200 100 L205 186" fill="none" stroke="#b35c00" stroke-width="2" marker-end="url(#a)"/>
+<rect x="280" y="190" width="110" height="66" rx="8" fill="#f3f4f6" stroke="#5c636a" stroke-width="1.6"/>
+<text x="335.0" y="217.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Gomb</text>
+<text x="335.0" y="239.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">átírod</text>
+<path d="M200 100 L335 186" fill="none" stroke="#b35c00" stroke-width="2" marker-end="url(#a)"/>
+<text x="200" y="296" font-size="15" fill="#5c636a" font-weight="400" text-anchor="middle">Minden érintett helyre neked kell gondolnod.</text>
+<path d="M430 40L430 300" stroke="#ced4da" stroke-width="1.5"/>
+<rect x="560" y="50" width="180" height="50" rx="8" fill="#fff1dc" stroke="#b35c00" stroke-width="1.6"/>
+<text x="650.0" y="80.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Kattintás</text>
+<path d="M650 100 L650 126" fill="none" stroke="#b35c00" stroke-width="2" marker-end="url(#a)"/>
+<rect x="560" y="130" width="180" height="60" rx="8" fill="#e3f4ea" stroke="#146c43" stroke-width="1.6"/>
+<text x="650.0" y="154.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Állapot</text>
+<text x="650.0" y="176.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">csak ezt írod át</text>
+<rect x="500" y="226" width="120" height="40" rx="8" fill="#e7f0ff" stroke="#0b5ed7" stroke-width="1.6"/>
+<text x="560.0" y="251.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Számláló</text>
+<path d="M650 190 L560 222" fill="none" stroke="#0b5ed7" stroke-width="2" marker-end="url(#b)"/>
+<rect x="680" y="226" width="120" height="40" rx="8" fill="#e7f0ff" stroke="#0b5ed7" stroke-width="1.6"/>
+<text x="740.0" y="251.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Gomb</text>
+<path d="M650 190 L740 222" fill="none" stroke="#0b5ed7" stroke-width="2" marker-end="url(#b)"/>
+<text x="650" y="296" font-size="15" fill="#5c636a" font-weight="400" text-anchor="middle">A felületet az Angular igazítja az állapothoz.</text>
+</svg>

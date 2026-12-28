@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="860" height="250" role="img" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>A tesztek szintjei</title>
+<rect width="860" height="250" fill="#fff"/><defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b5ed7"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b35c00"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#146c43"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c636a"/></marker>
+</defs>
+<rect x="105.0" y="20" width="240" height="62" rx="8" fill="#fff1dc" stroke="#b35c00" stroke-width="1.6"/>
+<text x="225.0" y="45.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Végponttól végpontig</text>
+<text x="225.0" y="67.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">böngésző + szerver</text>
+<text x="455" y="56" font-size="15" fill="#212529" font-weight="400" text-anchor="start">Kevés. Lassú, de azt látja, amit a felhasználó.</text>
+<rect x="60.0" y="95" width="330" height="62" rx="8" fill="#e7f0ff" stroke="#0b5ed7" stroke-width="1.6"/>
+<text x="225.0" y="120.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Integrációs teszt</text>
+<text x="225.0" y="142.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">több komponens együtt</text>
+<text x="455" y="131" font-size="15" fill="#212529" font-weight="400" text-anchor="start">Néhány. A darabok közti kapcsolat hibáit fogja meg.</text>
+<rect x="15.0" y="170" width="420" height="62" rx="8" fill="#e3f4ea" stroke="#146c43" stroke-width="1.6"/>
+<text x="225.0" y="195.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Egységteszt</text>
+<text x="225.0" y="217.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">egy függvény, egy service, egy komponens</text>
+<text x="455" y="206" font-size="15" fill="#212529" font-weight="400" text-anchor="start">Sok. Gyors, és pontosan megmutatja a hiba helyét.</text>
+</svg>

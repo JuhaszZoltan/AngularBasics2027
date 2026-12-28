@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" role="img" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>A cím dönti el, melyik komponens látszik</title>
+<rect width="860" height="290" fill="#fff"/><defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b5ed7"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b35c00"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#146c43"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c636a"/></marker>
+</defs>
+<rect x="20" y="22" width="150" height="46" rx="8" fill="#fff1dc" stroke="#b35c00" stroke-width="1.6"/>
+<text x="95.0" y="50.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle" font-family="Consolas, Menlo, monospace">/</text>
+<rect x="270" y="22" width="170" height="46" rx="8" fill="#e7f0ff" stroke="#0b5ed7" stroke-width="1.6"/>
+<text x="355.0" y="50.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle" font-family="Consolas, Menlo, monospace">ItemList</text>
+<path d="M170 45 L266 45" fill="none" stroke="#b35c00" stroke-width="2" marker-end="url(#a)"/>
+<path d="M440 45 L536 136" fill="none" stroke="#0b5ed7" stroke-width="2" marker-end="url(#b)"/>
+<rect x="20" y="86" width="150" height="46" rx="8" fill="#fff1dc" stroke="#b35c00" stroke-width="1.6"/>
+<text x="95.0" y="114.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle" font-family="Consolas, Menlo, monospace">/items/3</text>
+<rect x="270" y="86" width="170" height="46" rx="8" fill="#e7f0ff" stroke="#0b5ed7" stroke-width="1.6"/>
+<text x="355.0" y="114.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle" font-family="Consolas, Menlo, monospace">ItemDetail</text>
+<path d="M170 109 L266 109" fill="none" stroke="#b35c00" stroke-width="2" marker-end="url(#a)"/>
+<path d="M440 109 L536 144" fill="none" stroke="#0b5ed7" stroke-width="2" marker-end="url(#b)"/>
+<rect x="20" y="150" width="150" height="46" rx="8" fill="#fff1dc" stroke="#b35c00" stroke-width="1.6"/>
+<text x="95.0" y="178.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle" font-family="Consolas, Menlo, monospace">/about</text>
+<rect x="270" y="150" width="170" height="46" rx="8" fill="#e7f0ff" stroke="#0b5ed7" stroke-width="1.6"/>
+<text x="355.0" y="178.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle" font-family="Consolas, Menlo, monospace">About</text>
+<path d="M170 173 L266 173" fill="none" stroke="#b35c00" stroke-width="2" marker-end="url(#a)"/>
+<path d="M440 173 L536 152" fill="none" stroke="#0b5ed7" stroke-width="2" marker-end="url(#b)"/>
+<rect x="20" y="214" width="150" height="46" rx="8" fill="#fff1dc" stroke="#b35c00" stroke-width="1.6"/>
+<text x="95.0" y="242.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle" font-family="Consolas, Menlo, monospace">/bármi</text>
+<rect x="270" y="214" width="170" height="46" rx="8" fill="#e7f0ff" stroke="#0b5ed7" stroke-width="1.6"/>
+<text x="355.0" y="242.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle" font-family="Consolas, Menlo, monospace">NotFound</text>
+<path d="M170 237 L266 237" fill="none" stroke="#b35c00" stroke-width="2" marker-end="url(#a)"/>
+<path d="M440 237 L536 160" fill="none" stroke="#0b5ed7" stroke-width="2" marker-end="url(#b)"/>
+<rect x="540" y="22" width="300" height="238" rx="8" fill="#fff" stroke="#5c636a" stroke-width="1.6"/>
+<text x="690.0" y="146.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle"></text>
+<rect x="556" y="38" width="268" height="44" rx="8" fill="#f3f4f6" stroke="#5c636a" stroke-width="1.6"/>
+<text x="690.0" y="65.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle" font-family="Consolas, Menlo, monospace">&lt;app-navbar /&gt;</text>
+<rect x="556" y="96" width="268" height="148" rx="8" fill="#e3f4ea" stroke="#146c43" stroke-width="1.6"/>
+<text x="690.0" y="153.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle" font-family="Consolas, Menlo, monospace">&lt;router-outlet /&gt;</text>
+<text x="690.0" y="175.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">ide kerül a kiválasztott</text>
+<text x="690.0" y="197.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">komponens</text>
+</svg>

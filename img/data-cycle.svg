@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Az adat útja a komponensben</title>
+<rect width="860" height="300" fill="#fff"/><defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b5ed7"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b35c00"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#146c43"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c636a"/></marker>
+</defs>
+<rect x="40" y="110" width="200" height="74" rx="8" fill="#e3f4ea" stroke="#146c43" stroke-width="1.6"/>
+<text x="140.0" y="141.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">signal</text>
+<text x="140.0" y="163.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">items, query, category</text>
+<rect x="330" y="30" width="200" height="74" rx="8" fill="#e3f4ea" stroke="#146c43" stroke-width="1.6"/>
+<text x="430.0" y="61.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">computed</text>
+<text x="430.0" y="83.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">visibleItems</text>
+<rect x="620" y="110" width="200" height="74" rx="8" fill="#e7f0ff" stroke="#0b5ed7" stroke-width="1.6"/>
+<text x="720.0" y="141.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Sablon</text>
+<text x="720.0" y="163.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">a látható oldal</text>
+<rect x="330" y="200" width="200" height="74" rx="8" fill="#fff1dc" stroke="#b35c00" stroke-width="1.6"/>
+<text x="430.0" y="231.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Metódus</text>
+<text x="430.0" y="253.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">borrow(), giveBack()</text>
+<path d="M200 110 L326 72" fill="none" stroke="#146c43" stroke-width="2" marker-end="url(#g)"/>
+<path d="M530 72 L656 106" fill="none" stroke="#146c43" stroke-width="2" marker-end="url(#g)"/>
+<path d="M240 147 L616 147" fill="none" stroke="#146c43" stroke-width="2" marker-end="url(#g)"/>
+<path d="M700 184 L534 232" fill="none" stroke="#b35c00" stroke-width="2" marker-end="url(#a)"/>
+<path d="M330 232 L170 188" fill="none" stroke="#b35c00" stroke-width="2" marker-end="url(#a)"/>
+<text x="640" y="236" font-size="15" fill="#b35c00" font-weight="400" text-anchor="start">esemény: (click)</text>
+<text x="118" y="236" font-size="15" fill="#b35c00" font-weight="400" text-anchor="start">set, update</text>
+<text x="430" y="140" font-size="15" fill="#146c43" font-weight="400" text-anchor="middle">kiolvasás: items()</text>
+</svg>

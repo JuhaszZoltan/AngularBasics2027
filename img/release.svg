@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" role="img" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>Fejlesztés közben két szerver, kiadás után egy</title>
+<rect width="860" height="290" fill="#fff"/><defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b5ed7"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b35c00"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#146c43"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c636a"/></marker>
+</defs>
+<text x="215" y="28" font-size="18" fill="#212529" font-weight="600" text-anchor="middle">Fejlesztés</text>
+<text x="645" y="28" font-size="18" fill="#212529" font-weight="600" text-anchor="middle">Kiadás</text>
+<path d="M430 14L430 276" stroke="#ced4da" stroke-width="1.5"/>
+<rect x="125" y="45" width="180" height="50" rx="8" fill="#f3f4f6" stroke="#5c636a" stroke-width="1.6"/>
+<text x="215.0" y="75.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Böngésző</text>
+<rect x="20" y="200" width="170" height="66" rx="8" fill="#e7f0ff" stroke="#0b5ed7" stroke-width="1.6"/>
+<text x="105.0" y="227.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">ng serve</text>
+<text x="105.0" y="249.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">fájlok, :4200</text>
+<rect x="240" y="200" width="170" height="66" rx="8" fill="#e3f4ea" stroke="#146c43" stroke-width="1.6"/>
+<text x="325.0" y="227.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">API</text>
+<text x="325.0" y="249.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">adatok, :3000</text>
+<path d="M175 95 L115 196" fill="none" stroke="#0b5ed7" stroke-width="2" marker-end="url(#b)"/>
+<text x="82" y="150" font-size="14.5" fill="#0b5ed7" font-weight="400" text-anchor="middle">minden</text>
+<path d="M190 233 L236 233" fill="none" stroke="#146c43" stroke-width="2" marker-end="url(#g)"/>
+<text x="213" y="190" font-size="14.5" fill="#146c43" font-weight="400" text-anchor="middle">/api: proxy</text>
+<rect x="555" y="45" width="180" height="50" rx="8" fill="#f3f4f6" stroke="#5c636a" stroke-width="1.6"/>
+<text x="645.0" y="75.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Böngésző</text>
+<rect x="480" y="170" width="330" height="96" rx="8" fill="#e3f4ea" stroke="#146c43" stroke-width="1.6"/>
+<text x="645.0" y="201.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Egy szerver, egy cím</text>
+<text x="645.0" y="223.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">/api → adatok</text>
+<text x="645.0" y="245.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">minden más → fájl vagy index.html</text>
+<path d="M645 95 L645 166" fill="none" stroke="#0b5ed7" stroke-width="2" marker-end="url(#b)"/>
+<text x="657" y="136" font-size="14.5" fill="#0b5ed7" font-weight="400" text-anchor="start">minden</text>
+</svg>

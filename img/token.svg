@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif"><title>A token útja a belépéstől a kérésig</title>
+<rect width="860" height="300" fill="#fff"/><defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b5ed7"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b35c00"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#146c43"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c636a"/></marker>
+</defs>
+<rect x="30" y="60" width="230" height="190" rx="8" fill="#e7f0ff" stroke="#0b5ed7" stroke-width="1.6"/>
+<text x="145.0" y="138.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Angular</text>
+<text x="145.0" y="160.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">AuthStore: token</text>
+<text x="145.0" y="182.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">interceptor: hozzáteszi</text>
+<rect x="600" y="60" width="230" height="190" rx="8" fill="#e3f4ea" stroke="#146c43" stroke-width="1.6"/>
+<text x="715.0" y="149.5" font-size="17" fill="#212529" font-weight="600" text-anchor="middle">Szerver</text>
+<text x="715.0" y="171.5" font-size="14.5" fill="#5c636a" font-weight="400" text-anchor="middle">ki ez, és szabad-e?</text>
+<path d="M260 90 L596 90" fill="none" stroke="#0b5ed7" stroke-width="2" marker-end="url(#b)"/>
+<text x="430" y="80" font-size="15" fill="#0b5ed7" font-weight="400" text-anchor="middle">1. POST /api/login, név és jelszó</text>
+<path d="M600 130 L264 130" fill="none" stroke="#146c43" stroke-width="2" marker-end="url(#g)"/>
+<text x="430" y="121" font-size="15" fill="#146c43" font-weight="400" text-anchor="middle">2. token, név, szerepkör</text>
+<path d="M260 180 L596 180" fill="none" stroke="#0b5ed7" stroke-width="2" marker-end="url(#b)"/>
+<text x="430" y="170" font-size="15" fill="#0b5ed7" font-weight="400" text-anchor="middle">3. POST /api/items</text>
+<text x="430" y="201" font-size="14" fill="#5c636a" font-weight="400" text-anchor="middle" font-family="Consolas, Menlo, monospace">Authorization: Bearer &lt;token&gt;</text>
+<path d="M600 234 L264 234" fill="none" stroke="#146c43" stroke-width="2" marker-end="url(#g)"/>
+<text x="430" y="258" font-size="15" fill="#146c43" font-weight="400" text-anchor="middle">4. 201, vagy 401 / 403</text>
+</svg>
