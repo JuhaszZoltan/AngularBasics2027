@@ -6,7 +6,7 @@ A 0–14. fejezetben egyetlen alkalmazás épül, a **Kölcsönkamra**: egy ház
 
 ![A Kölcsönkamra](img/ch05.png)
 
-**Verzió:** [0.14.0](https://github.com/JuhaszZoltan/AngularBasics2027/releases/tag/v0.14.0) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.16.0](https://github.com/JuhaszZoltan/AngularBasics2027/releases/tag/v0.16.0) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/AngularBasics2027/releases/latest
 
