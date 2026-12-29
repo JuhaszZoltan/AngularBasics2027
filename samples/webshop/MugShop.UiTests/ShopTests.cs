@@ -47,6 +47,9 @@ public sealed class ShopTests : IDisposable
     {
         Find(By.CssSelector("app-navbar a[href='/cart']")).Click();
         Find(By.LinkText("Tovább a pénztárhoz")).Click();
+        // Az űrlap akkor kész, amikor az összeg is látszik. Amit ennél előbb írnánk be, azt az első
+        // frissítés törölhetné.
+        Find(By.Id("total"));
     }
 
     // ---- tesztek ----

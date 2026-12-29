@@ -4,6 +4,9 @@ import { logIn } from './log-in';
 test.beforeEach(async ({ page }) => {
   await logIn(page);
   await page.getByRole('link', { name: 'Új tárgy' }).click();
+  // Az űrlap akkor kész, amikor a kezdőértéke is látszik. Amit ennél előbb írnánk be, azt az első
+  // frissítés törölné.
+  await expect(page.getByLabel('Kaució (Ft)')).toHaveValue('2000');
 });
 
 test('üresen elküldve megmondja, mi hiányzik', async ({ page }) => {

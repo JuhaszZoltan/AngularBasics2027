@@ -426,7 +426,7 @@ A gomb csak küldés közben tiltott, hibás adatoknál **nem**. Egy szürke gom
 
 1. A leírás alatt jelenjen meg, hány betű maradt: „Még 164 betű”. Melyik signalból számolod?
 2. Tedd elérhetővé a **Mégse** gombot, amely visszavisz a listára. Miért kell rá a `type="button"`?
-3. Készíts `/items/:id/edit` oldalt, amely a meglévő adatokkal indul, és `PUT` kéréssel ment. A szerver ezt már tudja. Mennyi használható fel az `ItemForm`-ból?
+3. Készíts `/items/:id/edit` oldalt, amely a meglévő adatokkal indul, és `PUT` kéréssel ment. A szerver ezt már tudja. Mennyi használható fel az `ItemForm`-ból? A kitöltéshez nézd meg a [`linkedSignal`](https://angular.dev/guide/signals/linked-signal)-t: írható, de a letöltött tárgy megérkezésekor újraszámolódik.
 4. Félig kitöltött űrlapról ne lehessen véletlenül elnavigálni. Nézz utána a `canDeactivate` útvonalőrnek és a mezők `dirty()` signaljának.
 
 **Megoldás a „Döntsd el” részhez:** 1. mindkettőben, 2. a szerveren, mert csak ő látja az összes tárgyat, 3. a szerveren. A gombot a böngészőben is elrejtheted, de az nem védelem.

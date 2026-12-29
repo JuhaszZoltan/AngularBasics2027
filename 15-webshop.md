@@ -756,7 +756,7 @@ A második a sablonból való, az elsőt mi tettük elé. Nélküle egy elgépel
 **Gyakorló feladatok**
 
 1. Írd ki az 1. pont feliratát. Melyik adat jön a szervertől, és mit számolsz ki a kliensen?
-2. A vevő választhasson: házhoz szállítás vagy átvétel az üzletben, díj nélkül. Kezdd az ERD-vel, és csak utána írj kódot.
+2. A vevő választhasson: házhoz szállítás vagy átvétel az üzletben, díj nélkül. Kezdd az ERD-vel, és csak utána írj kódot. Átvételnél a címmezők szabályai se számítsanak: erre való a [`hidden`](https://angular.dev/guide/forms/signals/form-logic).
 3. A kupon legyen egyszer használható: egy e-mail-címmel másodszor ne adjon kedvezményt. Hol a helye az ellenőrzésnek, és mi legyen a válasz?
 4. A rendelést egy órán belül le lehessen mondani, `DELETE /api/orders/{code}` kéréssel. Mi történjen a készlettel? Mi a válasz egy óra után?
 

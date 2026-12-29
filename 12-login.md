@@ -471,6 +471,8 @@ Az `item-form.spec.ts` `beforeEach` blokkjában pedig a `page.goto('/')` helyér
 test.beforeEach(async ({ page }) => {
   await logIn(page);
   await page.getByRole('link', { name: 'Új tárgy' }).click();
+  // Az űrlap akkor kész, amikor a kezdőértéke is látszik.
+  await expect(page.getByLabel('Kaució (Ft)')).toHaveValue('2000');
 });
 ```
 

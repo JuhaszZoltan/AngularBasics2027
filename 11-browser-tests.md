@@ -205,6 +205,8 @@ import { expect, test } from '@playwright/test';
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Új tárgy' }).click();
+  // Az űrlap akkor kész, amikor a kezdőértéke is látszik.
+  await expect(page.getByLabel('Kaució (Ft)')).toHaveValue('2000');
 });
 
 test('üresen elküldve megmondja, mi hiányzik', async ({ page }) => {
@@ -235,6 +237,8 @@ test('foglalt névnél a mező alatt szól', async ({ page }) => {
 ```
 
 A teszt a menüből indul, nem az `/items/new` címről. Így azt is ellenőrzi, hogy a menüpont él.
+
+A `beforeEach` utolsó sora nem felesleges. Kattintás után az Angular előbb kirajzolja az üres mezőket, és néhány ezredmásodperccel később írja beléjük a kezdőértéket. Egy ember ezt nem veszi észre, a Playwright viszont olyan gyors, hogy a kettő közé is be tud gépelni, és a szövege eltűnik. A teszt ilyenkor hol átmegy, hol elbukik.
 
 Amire még gyakran szükség van:
 
