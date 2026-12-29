@@ -246,7 +246,15 @@ A komponens a mezők alá kerül, például:
 <app-field-errors [field]="itemForm.name" />
 ```
 
-Ugyanígy a kaució és a leírás alá.
+Ugyanígy a kaució és a leírás alá. Hogy az űrlap ismerje az új elemet, az `item-form.ts` importjai közé és az `imports` listájába is vedd fel:
+
+```ts
+import { FieldErrors } from '../field-errors/field-errors';
+```
+
+```ts
+imports: [FieldErrors, FormField],
+```
 
 A piros keretet a Bootstrap `is-invalid` osztálya adja. Nem kell mezőnként megírni, az `app.config.ts`-ben egyszer beállítható az összes űrlapra:
 

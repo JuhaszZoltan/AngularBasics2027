@@ -23,6 +23,7 @@ A teljes kódok a jegyzetből a repó `samples` mappájába kerültek, a szöveg
 ### Javítva
 
 - 8.2: kikerült egy hivatkozás egy nem létező függelékre
+- 9.4: a hibaüzenetek komponense már itt bekerül az űrlap `imports` listájába, nem csak a 9.5-ben, ezért a program a rész végén is lefordul
 - 11.5, 12.8, 16.4: az űrlap tesztjei megvárják a kezdőértéket. Enélkül a teszt néha előbb gépelt, mint hogy az űrlap elkészült, és elbukott
 - 9. és 15. fejezet: két gyakorló feladat megmondja, melyik eszköz kell hozzá, mert a jegyzet nem tanítja
 
