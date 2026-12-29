@@ -117,12 +117,12 @@ Ez egyszerű mező, nem signal. A 3. fejezetből tudod, hogy az Angular a signal
 
 ### Ki a mintakóddal, be a bolttal
 
-A jegyzet mellé jár egy [webshop](webshop) mappa: a Bögrebolt saját fájljai, a sablon nélkül. Gépelni is lehet őket a fejezet alapján, de az oldalak HTML-jét érdemes átvenni.
+A Bögrebolt teljes, megjegyzésekkel ellátott kódja a jegyzet mintái között van: [`samples/webshop`](samples/webshop). Csak a saját fájljait tartalmazza, a sablonét nem. Gépelni is lehet őket a fejezet alapján, de az oldalak HTML-jét érdemes átvenni.
 
 1. Állítsd le a futást.
 2. A `MugShop.Server` projektből töröld a `WeatherForecast.cs` és a `Controllers/WeatherForecastController.cs` fájlt.
 3. A `mugshop.client` projektből töröld az `src/app` mappából az `app-module.ts`, az `app-routing-module.ts` és az `app.spec.ts` fájlt, a gyökeréből pedig a `karma.conf.js`-t.
-4. A Fájlkezelőben másold a `webshop` mappából a `MugShop.Server` és a `mugshop.client` mappát a megoldás mappájába, a meglévők fölé. A Windows rákérdez a felülírásra: igen.
+4. A Fájlkezelőben másold a `samples/webshop` mappából a `MugShop.Server` és a `mugshop.client` mappát a megoldás mappájába, a meglévők fölé. A Windows rákérdez a felülírásra: igen.
 5. Az `angular.json` fájlból töröld a `"karmaConfig"` sort és a teljes `"schematics"` blokkot:
 
 ```json

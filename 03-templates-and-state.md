@@ -396,6 +396,8 @@ protected readonly visibleItems = computed(() => {
 });
 ```
 
+**A fejezet kész kódja:** [`samples/ch03`](samples/ch03).
+
 ## Ellenőrizd
 
 | Mit csinálsz? | Mi az elvárt eredmény? |

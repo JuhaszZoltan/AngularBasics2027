@@ -67,7 +67,11 @@ export interface Credentials {
   readonly userName: string;
   readonly password: string;
 }
+```
 
+Az első a belépett felhasználó, ahogy a szerver visszaküldi, a második az, amit az űrlap elküld. A tároló maga:
+
+```ts
 @Service()
 export class AuthStore {
   private readonly http = inject(HttpClient);
@@ -90,7 +94,11 @@ export class AuthStore {
     this.currentUser.set(null);
   }
 }
+```
 
+A fájl végére kerül a függvény, amely frissítés után visszahozza a felhasználót:
+
+```ts
 function loadUser(): User | null {
   const saved = sessionStorage.getItem(STORAGE_KEY);
 
@@ -191,7 +199,11 @@ export class LoginForm {
   protected readonly message = signal<string | null>(null);
 
   private readonly model = signal<Credentials>({ userName: '', password: '' });
+```
 
+A `user` és a `returnUrl` szerepe a 12.6. részben derül ki. Az űrlap két szabályból és a küldésből áll. Mezőhibát a szerver itt nem küld, ezért az `action` csak az általános üzenetet kezeli:
+
+```ts
   protected readonly loginForm = form(
     this.model,
     (path) => {
@@ -240,19 +252,27 @@ A `login-form.html`:
     />
     <app-field-errors [field]="loginForm.userName" />
   </div>
+```
 
-  <div class="mb-3">
-    <label class="form-label" for="password">Jelszó</label>
-    <input
-      id="password"
-      type="password"
-      autocomplete="current-password"
-      class="form-control"
-      [formField]="loginForm.password"
-    />
-    <app-field-errors [field]="loginForm.password" />
-  </div>
+A jelszó mezője ugyanilyen, `password` típussal:
 
+```html
+<div class="mb-3">
+  <label class="form-label" for="password">Jelszó</label>
+  <input
+    id="password"
+    type="password"
+    autocomplete="current-password"
+    class="form-control"
+    [formField]="loginForm.password"
+  />
+  <app-field-errors [field]="loginForm.password" />
+</div>
+```
+
+Alatta az üzenet és a gomb:
+
+```html
   @if (message(); as text) {
     <div class="alert alert-warning" role="alert">{{ text }}</div>
   }
@@ -265,7 +285,6 @@ A `login-form.html`:
 
 - Az `autocomplete` értékeiből tudja a böngésző és a jelszókezelő, mit kell kitölteni.
 - A hibaüzenet nem árulja el, a név vagy a jelszó volt-e rossz: „Hibás felhasználónév vagy jelszó.” Ez szándékos. Különben ki lehetne próbálgatni, kinek van itt fiókja.
-- A `returnUrl` szerepe a 12.6. részben derül ki.
 
 Az `app.routes.ts`-be, az `items/:id` alá:
 
@@ -523,22 +542,32 @@ describe('authInterceptor', () => {
     server.expectOne('/api/login').flush({ token: 'abc', userName: 'gondnok', role: 'caretaker' });
     await login;
   }
+```
 
-  it('belépés nélkül nem küld tokent', () => {
-    http.get('/api/items').subscribe();
+A `provideHttpClientTesting()` a `provideHttpClient(…)` **után** áll. Fordított sorrendben az igazi hálózat maradna bekötve. A `logIn` segédfüggvény a hamis szerverrel lépteti be a gondnokot.
 
-    expect(server.expectOne('/api/items').request.headers.has('Authorization')).toBe(false);
-  });
+Belépés nélkül nincs fejléc, belépés után mindig van:
 
-  it('belépés után mindig küldi a tokent', async () => {
-    await logIn();
+```ts
+it('belépés nélkül nem küld tokent', () => {
+  http.get('/api/items').subscribe();
 
-    http.get('/api/items').subscribe();
+  expect(server.expectOne('/api/items').request.headers.has('Authorization')).toBe(false);
+});
 
-    const headers = server.expectOne('/api/items').request.headers;
-    expect(headers.get('Authorization')).toBe('Bearer abc');
-  });
+it('belépés után mindig küldi a tokent', async () => {
+  await logIn();
 
+  http.get('/api/items').subscribe();
+
+  const headers = server.expectOne('/api/items').request.headers;
+  expect(headers.get('Authorization')).toBe('Bearer abc');
+});
+```
+
+A `401` két jelentése a két legfontosabb eset. Lejárt tokennél ki kell léptetni a felhasználót, elgépelt jelszónál nem szabad:
+
+```ts
   it('lejárt tokennél kilépteti a felhasználót', async () => {
     await logIn();
 
@@ -560,7 +589,7 @@ describe('authInterceptor', () => {
 });
 ```
 
-A `provideHttpClientTesting()` a `provideHttpClient(…)` **után** áll. Fordított sorrendben az igazi hálózat maradna bekötve.
+**A fejezet kész kódja:** [`samples/ch12`](samples/ch12), a szerverrel együtt. Két terminál kell hozzá: `npm run server` és `npm start`.
 
 ## Ellenőrizd
 

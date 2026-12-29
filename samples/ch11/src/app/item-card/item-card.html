@@ -1,0 +1,33 @@
+<div class="card h-100" [class.bg-body-secondary]="item().borrowedUntil !== null">
+  <div class="card-body">
+    <h2 class="card-title h5">
+      <a [routerLink]="['/items', item().id]">{{ item().name }}</a>
+    </h2>
+    <p class="card-subtitle text-body-secondary mb-2">{{ categoryLabel() }}</p>
+    <p class="card-text">Kaució: {{ item().deposit | number }} Ft</p>
+
+    <!-- Az as után dueDate néven érhető el a dátum, és itt már biztosan nem null. -->
+    @if (item().borrowedUntil; as dueDate) {
+      <p>
+        Visszahozzák: <span class="text-nowrap">{{ dueDate | date: 'mediumDate' }}</span>
+      </p>
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        [disabled]="busy()"
+        (click)="returned.emit(item().id)"
+      >
+        Visszahozták
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="btn btn-primary"
+        [disabled]="busy()"
+        (click)="borrowed.emit(item().id)"
+      >
+        Kölcsönveszem
+      </button>
+    }
+  </div>
+</div>

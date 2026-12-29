@@ -1,6 +1,6 @@
 * text=auto
 *.png binary
-# A GitHub forráskód-csomagjában csak a README, a LICENSE, a CHANGELOG, a gyakorló szerver és a webshop van benne.
+# A GitHub forráskód-csomagjában csak a README, a LICENSE, a CHANGELOG, a gyakorló szerver és a mintakód van benne.
 # A jegyzet PDF-ben a kiadás oldaláról tölthető le.
 /[0-9][0-9]-*.md export-ignore
 /img export-ignore

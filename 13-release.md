@@ -78,7 +78,7 @@ Minden webszervernek megvan erre a maga beállítása. A keresőszó: *SPA fallb
 
 *Ez a rész annak szól, aki C#-ban is ír szervert. Ha nem te vagy az, ugorj a 13.6. részre.*
 
-A jegyzet mellé jár egy kész ASP.NET Core Web API, amely ugyanazt tudja, mint a `server.mjs`: [server/ShareShedApi](server/ShareShedApi). Másold a `share-shed` mappa **mellé**, hogy szomszédok legyenek:
+A jegyzet mellé jár egy kész ASP.NET Core Web API, amely ugyanazt tudja, mint a `server.mjs`: [`samples/ShareShedApi`](samples/ShareShedApi). Másold a `share-shed` mappa **mellé**, hogy szomszédok legyenek:
 
 ```text
 share-shed/
@@ -264,6 +264,8 @@ Kiadás előtt fuss végig ezen:
 - [ ] Nincs a kódban jelszó, kulcs, `localhost` cím.
 - [ ] Ha nyitott oldal mellett leáll a szerver, értelmes üzenetet ad.
 - [ ] Telefonon is használható.
+
+**A fejezet kész kódja:** [`samples/ch13`](samples/ch13).
 
 ## Ellenőrizd
 

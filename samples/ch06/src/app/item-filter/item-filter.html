@@ -1,0 +1,36 @@
+<div class="row g-3">
+  <div class="col-md-5">
+    <input
+      #searchBox
+      type="search"
+      class="form-control"
+      placeholder="Mit keresel?"
+      aria-label="Keresés"
+      [value]="query()"
+      (input)="query.set(searchBox.value)"
+    />
+  </div>
+  <div class="col-md-7">
+    <div class="btn-group flex-wrap" role="group" aria-label="Szűrés kategóriára">
+      <button
+        type="button"
+        class="btn btn-outline-primary"
+        [class.active]="category() === null"
+        (click)="category.set(null)"
+      >
+        Mind
+      </button>
+      <!-- A gombok a kategóriák listájából készülnek: új kategóriánál ide nem kell hozzányúlni. -->
+      @for (option of categories; track option) {
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          [class.active]="category() === option"
+          (click)="category.set(option)"
+        >
+          {{ categoryLabels[option] }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

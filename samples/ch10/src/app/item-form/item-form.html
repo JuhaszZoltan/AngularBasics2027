@@ -1,0 +1,43 @@
+<h1>Új tárgy a kamrába</h1>
+
+<form [formRoot]="itemForm" class="col-md-8 col-lg-6">
+  <div class="mb-3">
+    <label class="form-label" for="name">Név</label>
+    <input id="name" type="text" class="form-control" [formField]="itemForm.name" />
+    <app-field-errors [field]="itemForm.name" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="category">Kategória</label>
+    <select id="category" class="form-select" [formField]="itemForm.category">
+      @for (option of categories; track option) {
+        <option [value]="option">{{ categoryLabels[option] }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="deposit">Kaució (Ft)</label>
+    <input id="deposit" type="number" class="form-control" [formField]="itemForm.deposit" />
+    <app-field-errors [field]="itemForm.deposit" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="description">Leírás</label>
+    <textarea
+      id="description"
+      rows="3"
+      class="form-control"
+      [formField]="itemForm.description"
+    ></textarea>
+    <app-field-errors [field]="itemForm.description" />
+  </div>
+
+  @if (message(); as text) {
+    <div class="alert alert-warning" role="alert">{{ text }}</div>
+  }
+
+  <button type="submit" class="btn btn-primary" [disabled]="itemForm().submitting()">
+    Felveszem
+  </button>
+</form>

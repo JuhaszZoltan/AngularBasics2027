@@ -1,11 +1,14 @@
 """A fejezeteket egy fájlba fűzi a PDF-hez. Használat: python3 tools/build_notes.py <ki.md>
-A fejezetek közti hivatkozásból belső ugrás lesz, a szerver fájljaira mutató a repóra visz."""
+A fejezetek közti hivatkozásból belső ugrás lesz, a mintákra és a szerverre mutató a repóra visz,
+annak a kiadásnak a címkéjére, amelyik a CHANGELOG.md-ben a legfelső."""
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = sorted(ROOT.glob("[0-9][0-9]-*.md"))
+REPO = "https://github.com/JuhaszZoltan/AngularBasics2027"
+VERSION = re.search(r"(?m)^## \[(\d+\.\d+\.\d+)\]", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))[1]
 NUMBER = {path.name: int(path.name[:2]) for path in FILES}
 
 
@@ -28,9 +31,10 @@ def link(match, number):
         return f"](#ch-{number}-{target[1:]})"
     if target in NUMBER:
         return f"](#ch-{NUMBER[target]})"
-    if (ROOT / target).is_dir():
-        return f"](../../tree/main/{target})"
-    return match[0]
+    path = ROOT / target.split("#")[0]
+    if not path.exists():
+        sys.exit(f"Nincs ilyen fájl ({number}. fejezet): {target}")
+    return f"]({REPO}/{'tree' if path.is_dir() else 'blob'}/v{VERSION}/{target})"
 
 
 chapters, rows = [], []
@@ -50,5 +54,6 @@ for path in FILES:
     rows.append(f"| {number}. | [{title}](#ch-{number}) |")
 
 intro = (ROOT / "tools/intro.md").read_text(encoding="utf-8")
+intro = re.sub(r"\]\(([^)\s]+)\)", lambda m: link(m, 0), intro)
 intro = intro.replace("{{chapters}}", "| | Fejezet |\n|---|---|\n" + "\n".join(rows))
 Path(sys.argv[1]).write_text(intro.strip() + "\n\n" + "\n\n".join(chapters) + "\n", encoding="utf-8")

@@ -1,0 +1,31 @@
+<nav class="navbar text-bg-primary">
+  <div class="container">
+    <a class="navbar-brand text-reset" routerLink="/">Kölcsönkamra</a>
+    <ul class="nav nav-underline me-auto">
+      <li class="nav-item">
+        <a
+          class="nav-link text-reset"
+          routerLink="/"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Tárgyak
+        </a>
+      </li>
+      <li class="nav-item">
+        <a
+          class="nav-link text-reset"
+          routerLink="/about"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+        >
+          A kamráról
+        </a>
+      </li>
+    </ul>
+    <span class="badge text-bg-light">
+      Elvihető: {{ store.availableCount() }} / {{ store.items().length }}
+    </span>
+  </div>
+</nav>

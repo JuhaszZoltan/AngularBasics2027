@@ -1,0 +1,43 @@
+<h1>Belépés</h1>
+
+<!-- Ide az jut, aki belépett ugyan, de az oldalhoz más jog kell. -->
+@if (user(); as user) {
+  <p>
+    {{ user.userName }} néven már beléptél, de ehhez az oldalhoz gondnoki jog kell. Lépj be más
+    névvel, vagy menj vissza a listához.
+  </p>
+}
+
+<form [formRoot]="loginForm" class="col-md-6 col-lg-4">
+  <div class="mb-3">
+    <label class="form-label" for="user-name">Felhasználónév</label>
+    <input
+      id="user-name"
+      type="text"
+      autocomplete="username"
+      class="form-control"
+      [formField]="loginForm.userName"
+    />
+    <app-field-errors [field]="loginForm.userName" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="password">Jelszó</label>
+    <input
+      id="password"
+      type="password"
+      autocomplete="current-password"
+      class="form-control"
+      [formField]="loginForm.password"
+    />
+    <app-field-errors [field]="loginForm.password" />
+  </div>
+
+  @if (message(); as text) {
+    <div class="alert alert-warning" role="alert">{{ text }}</div>
+  }
+
+  <button type="submit" class="btn btn-primary" [disabled]="loginForm().submitting()">
+    Belépek
+  </button>
+</form>

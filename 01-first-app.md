@@ -220,6 +220,12 @@ main-W4Q6QMNG.js    | main          | 192.88 kB |                52.65 kB
 
 Az eredmény a `dist` mappába kerül: HTML, CSS és JavaScript, TypeScript már nincs benne. Ezt teszed fel majd egy webszerverre a 13. fejezetben. Az utolsó oszlop mutatja, mennyit tölt le a látogató tömörítve: nagyjából egy kisebb fénykép méretét.
 
+**A fejezet kész kódja:** [`samples/ch01`](samples/ch01). A többi fejezethez is jár egy ilyen mappa: a teljes projekt megjegyzésekkel, abban az állapotban, ahová a fejezet végén jutsz.
+
+- **Ha nálad valami nem működik**, vesd össze a kettőt.
+- **Ha kihagynál egy fejezetet**, az előző mappájából folytathatod.
+- **Ha csak kipróbálnád**, a mappájában add ki az `npm install`, majd az `npm start` parancsot.
+
 ## Ellenőrizd
 
 | Mit csinálsz? | Mi az elvárt eredmény? |

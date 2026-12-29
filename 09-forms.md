@@ -264,7 +264,7 @@ provideSignalFormsConfig({
 
 ## 9.5. Küldés
 
-Az `item-form.ts` végleges alakja:
+Az `item-form.ts` három helyen bővül. Az importok közé kerül a `Router`, a hibakezelés, a tároló és a hibaüzenet komponense, a `@angular/forms/signals` listájába pedig a `FormRoot`:
 
 ```ts
 import { Component, inject, signal } from '@angular/core';
@@ -283,15 +283,15 @@ import { describeError, fieldError } from '../describe-error';
 import { FieldErrors } from '../field-errors/field-errors';
 import { CATEGORIES, CATEGORY_LABELS, NewItem } from '../item';
 import { ItemStore } from '../item-store';
+```
 
-const MIN_TOOL_DEPOSIT = 2000;
+A komponens megkapja, amire a küldéshez szüksége lesz:
 
-@Component({
-  imports: [FieldErrors, FormField, FormRoot],
-  selector: 'app-item-form',
-  styleUrl: './item-form.css',
-  templateUrl: './item-form.html',
-})
+```ts
+imports: [FieldErrors, FormField, FormRoot],
+```
+
+```ts
 export class ItemForm {
   private readonly store = inject(ItemStore);
   private readonly router = inject(Router);
@@ -299,60 +299,41 @@ export class ItemForm {
   protected readonly categories = CATEGORIES;
   protected readonly categoryLabels = CATEGORY_LABELS;
   protected readonly message = signal<string | null>(null);
+```
 
-  private readonly model = signal<NewItem>({
-    name: '',
-    description: '',
-    category: 'tool',
-    deposit: 2000,
-  });
+A szabályok maradnak, ahogy vannak. Utánuk, a `form` harmadik paramétereként jön a küldés:
 
-  protected readonly itemForm = form(
-    this.model,
-    (path) => {
-      required(path.name, { message: 'Adj nevet a tárgynak.' });
-      minLength(path.name, 3, { message: 'A név legalább 3 betű legyen.' });
-      maxLength(path.description, 200, { message: 'A leírás legfeljebb 200 betű lehet.' });
-      required(path.deposit, { message: 'Add meg a kauciót. Ha nincs, írj nullát.' });
-      min(path.deposit, 0, { message: 'A kaució nem lehet negatív.' });
-      validate(path.deposit, ({ value }) =>
-        Number.isInteger(value())
-          ? undefined
-          : { kind: 'integer', message: 'A kaució egész forint legyen.' },
-      );
-      validate(path.deposit, ({ value, valueOf }) =>
-        valueOf(path.category) === 'tool' && value() < MIN_TOOL_DEPOSIT
-          ? {
-              kind: 'toolDeposit',
-              message: `Szerszámnál legalább ${MIN_TOOL_DEPOSIT} Ft a kaució.`,
-            }
-          : undefined,
-      );
-    },
-    {
-      submission: {
-        action: async (submitted) => {
-          this.message.set(null);
+```ts
+protected readonly itemForm = form(
+  this.model,
+  (path) => {
+    // ide jönnek a 9.3. rész szabályai, változatlanul
+  },
+  {
+    submission: {
+      action: async (submitted) => {
+        this.message.set(null);
 
-          try {
-            const item = await this.store.add(this.model());
-            await this.router.navigate(['/items', item.id]);
-            return undefined;
-          } catch (error) {
-            const nameError = fieldError(error, 'name');
-            if (nameError !== undefined) {
-              return { kind: 'server', message: nameError, fieldTree: submitted.name };
-            }
-
-            this.message.set(describeError(error));
-            return undefined;
+        try {
+          const item = await this.store.add(this.model());
+          await this.router.navigate(['/items', item.id]);
+          return undefined;
+        } catch (error) {
+          const nameError = fieldError(error, 'name');
+          if (nameError !== undefined) {
+            return { kind: 'server', message: nameError, fieldTree: submitted.name };
           }
-        },
+
+          this.message.set(describeError(error));
+          return undefined;
+        }
       },
     },
-  );
-}
+  },
+);
 ```
+
+A teljes hívás, a szabályokkal együtt: [`samples/ch09/src/app/item-form/item-form.ts`, 42–90. sor](samples/ch09/src/app/item-form/item-form.ts#L42-L90).
 
 A `form` harmadik paramétere mondja meg, mi történjen küldéskor. Az `action` előtt az Angular elvégzi a rutinmunkát: minden mezőt `touched` állapotba tesz, hogy a hibák előjöjjenek, és ha bármelyik szabály sérül, az `action` **le sem fut**.
 
@@ -409,6 +390,8 @@ A gomb csak küldés közben tiltott, hibás adatoknál **nem**. Egy szürke gom
 > **Miért nem az űrlaphoz tartozik a „nem érhető el” üzenet?**
 >
 > Visszaadhatnánk azt is hibaként, `fieldTree` nélkül. Akkor viszont az **egész űrlap** hibás lenne, és hibás űrlapot az Angular nem küld el. A szerver hiába indulna újra, a **Felveszem** gomb addig nem csinálna semmit, amíg a felhasználó át nem ír valamit. A hiba nem az adatokban van, ezért külön signalba kerül.
+
+**A fejezet kész kódja:** [`samples/ch09`](samples/ch09).
 
 ## Ellenőrizd
 

@@ -1,0 +1,14 @@
+/* A :host maga az <app-item-card> elem. */
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* Ez a stílus csak ebben a komponensben él, más oldalak .card elemeire nem hat. */
+.card {
+  transition: transform 150ms;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}

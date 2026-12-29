@@ -1,0 +1,23 @@
+<app-navbar />
+
+<main class="container py-4">
+  <h1>Mit vinnél el?</h1>
+  <p class="lead">Amit évente egyszer használsz, azt nem kell megvenned.</p>
+
+  <app-item-filter class="d-block mb-4" [(query)]="query" [(category)]="category" />
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+    <!-- A track alapján ismeri fel az Angular, melyik kártya melyik tárgyé. -->
+    @for (item of visibleItems(); track item.id) {
+      <div class="col">
+        <app-item-card
+          [item]="item"
+          (borrowed)="store.borrow($event)"
+          (returned)="store.giveBack($event)"
+        />
+      </div>
+    } @empty {
+      <p class="col">Ilyen tárgy nincs a kamrában.</p>
+    }
+  </div>
+</main>

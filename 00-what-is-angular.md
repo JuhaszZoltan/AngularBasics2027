@@ -16,7 +16,7 @@ Az Angular az alkalmazásokhoz készült. Egy étlaphoz fölösleges.
 
 Vegyünk egy apró feladatot. Két kölcsönözhető tárgy van a listában, és fölöttük egy számláló mutatja, hány vihető el. Az **Elviszem** gombra a tárgy elkel: a gomb eltűnik, a számláló csökken.
 
-Sima JavaScripttel, a már ismert DOM-műveletekkel így néz ki:
+Sima JavaScripttel, a már ismert DOM-műveletekkel így néz ki (kipróbálhatod: [`samples/ch00/index.html`](samples/ch00/index.html) a böngészőben megnyitva):
 
 ```js
 const items = [

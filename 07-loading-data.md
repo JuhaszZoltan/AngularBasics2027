@@ -112,18 +112,11 @@ export class ItemStore {
   reload(): void {
     this.itemsResource.reload();
   }
+```
 
-  borrow(id: number): void {
-    const dueDate = new Date();
-    dueDate.setDate(dueDate.getDate() + LOAN_DAYS);
+A `borrow` és a `giveBack` marad, ahogy volt. A `setBorrowedUntil` most a letöltött listát módosítja. Vele véget ér az osztály, az alatta lévő `loadItems` függvényre már nincs szükség:
 
-    this.setBorrowedUntil(id, dueDate.toISOString());
-  }
-
-  giveBack(id: number): void {
-    this.setBorrowedUntil(id, null);
-  }
-
+```ts
   private setBorrowedUntil(id: number, borrowedUntil: string | null): void {
     this.itemsResource.value.update((items) =>
       items.map((item) => (item.id === id ? { ...item, borrowedUntil } : item)),
@@ -132,7 +125,7 @@ export class ItemStore {
 }
 ```
 
-A `seed-items.ts` fájlra már nincs szükség, törölheted.
+Az egész fájl egyben: [`samples/ch07/src/app/item-store.ts`](samples/ch07/src/app/item-store.ts). A `seed-items.ts` fájlra már nincs szükség, törölheted.
 
 A **`httpResource`** elküldi a kérést, és az eredményt signalokban adja vissza:
 
@@ -288,6 +281,8 @@ A figyelmeztetés célja, hogy észrevedd, ha egy új csomagtól hirtelen megugr
 Vedd kölcsön a gofrisütőt. A kártya elszürkül, a számláló csökken. Most nyisd meg az adatlapját: **Elvihető**. Lépj vissza: a kártyán foglalt. Frissíts: megint szabad.
 
 A `borrow` csak a böngészőben lévő **másolatot** írta át (a `value.update` sorral), a szerver nem tud a kölcsönzésről. Két igazság van, és a szerveré számít. A következő fejezetben neki is szólunk.
+
+**A fejezet kész kódja:** [`samples/ch07`](samples/ch07), a szerverrel együtt. Két terminál kell hozzá: `node server/server.mjs` és `npm start`.
 
 ## Ellenőrizd
 

@@ -76,24 +76,9 @@ import { ItemStore } from '../item-store';
 })
 export class ItemList {
   protected readonly store = inject(ItemStore);
-
-  protected readonly query = signal('');
-  protected readonly category = signal<Category | null>(null);
-
-  protected readonly visibleItems = computed(() => {
-    const query = this.query().trim().toLocaleLowerCase('hu');
-    const category = this.category();
-
-    return this.store
-      .items()
-      .filter(
-        (item) =>
-          item.name.toLocaleLowerCase('hu').includes(query) &&
-          (category === null || item.category === category),
-      );
-  });
-}
 ```
+
+A `store` alá az `App` osztályából változtatás nélkül jön át a `query`, a `category` és a `visibleItems`. A kész fájl: [`samples/ch06/src/app/item-list/item-list.ts`](samples/ch06/src/app/item-list/item-list.ts).
 
 Az `App`-ban csak a keret marad. Az `app.html`:
 
@@ -139,7 +124,7 @@ Indítsd el, és nézd meg: minden pont úgy fest, mint előtte. Most jön, ami�
 Az adatlapnak legyen mit mutatnia, amit a kártya nem mutat. Az `item.ts`-ben az `Item` kap egy új tulajdonságot a `name` után:
 
 ```ts
-  readonly description: string;
+readonly description: string;
 ```
 
 Mentsd el, és figyeld a terminált. A fordító felsorolja a `seed-items.ts` összes elemét, mert mindegyikből hiányzik a leírás. Egyet sem lehet kifelejteni. Írj mindegyikhez egy-két mondatot, például:
@@ -396,6 +381,8 @@ Ebből jól használható szabály adódik:
 | amíg az alkalmazás fut | service-ben |
 | legyen elküldhető, könyvjelzőzhető | a címben |
 | bezárás után is | `localStorage` vagy szerver |
+
+**A fejezet kész kódja:** [`samples/ch06`](samples/ch06).
 
 ## Ellenőrizd
 

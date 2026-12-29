@@ -270,6 +270,8 @@ A `.card` szabály hiába ilyen általános, más komponensek kártyáit nem ér
 
 A **`:host`** maga az `<app-item-card>` elem. A böngésző nem ismeri, ezért alapból úgy kezeli, mint egy szövegdarabot (`inline`). A `display: block` rendes dobozzá teszi, a `height: 100%` pedig kitölti vele az oszlopot. Hagyd el az utóbbit, és nézd meg, mi történik: a szabad tárgyak kártyái alacsonyabbak lesznek, mint a foglaltaké.
 
+**A fejezet kész kódja:** [`samples/ch04`](samples/ch04).
+
 ## Ellenőrizd
 
 | Mit csinálsz? | Mi az elvárt eredmény? |

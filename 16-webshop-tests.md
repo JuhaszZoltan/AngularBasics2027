@@ -31,17 +31,14 @@ A sorrend nem véletlen. Egy hibát annál olcsóbb megtalálni, minél közeleb
 
 A Solution Explorerben a megoldáson: **Add → New Project… → xUnit Test Project**. A neve `MugShop.Tests`, a keretrendszer **.NET 10.0**. Utána a tesztprojekten **Add → Project Reference…**, és pipáld be a `MugShop.Server` projektet.
 
-A sablon üres tesztfájlját (`UnitTest1.cs`) töröld, a helyére a [webshop](webshop) mappa `MugShop.Tests` mappájából másold be a két fájlt. A hozzájuk tartozó `using` sorok is bennük vannak, a fejezet csak a lényeget mutatja.
+A sablon üres tesztfájlját (`UnitTest1.cs`) töröld, a helyére a [`samples/webshop/MugShop.Tests`](samples/webshop/MugShop.Tests) mappából másold be a két fájlt. A hozzájuk tartozó `using` sorok is bennük vannak, a fejezet csak a lényeget mutatja.
 
-A `PriceCalculator` nem ismer sem adatbázist, sem HTTP-t, még a dátumot is paraméterként kapja. A teszt ezért mindössze ennyi:
+A `PriceCalculator` nem ismer sem adatbázist, sem HTTP-t, még a dátumot is paraméterként kapja. A teszt ezért mindössze ennyi: előkészítés nélkül meghívjuk, és megnézzük a három számot.
 
 ```csharp
 public class PriceCalculatorTests
 {
     private static readonly DateOnly Today = new(2027, 1, 15);
-
-    private static Coupon CreateCoupon() =>
-        new() { Code = "TEA10", Percent = 10, MinSubtotal = 8000, ValidUntil = new DateOnly(2027, 1, 31) };
 
     [Fact]
     public void Calculate_WithoutCoupon_AddsShippingFee()
@@ -52,72 +49,43 @@ public class PriceCalculatorTests
         Assert.Equal(1490, quote.Shipping);
         Assert.Equal(4980, quote.Total);
     }
+```
 
-    [Theory]
-    [InlineData(14999, 1490)]
-    [InlineData(15000, 0)]
-    [InlineData(15001, 0)]
-    public void Calculate_FromFreeShippingLimit_ShippingIsFree(int subtotal, int expectedShipping)
-    {
-        Quote quote = PriceCalculator.Calculate(subtotal, coupon: null, Today);
+**A határok.** Hol kezdődik az ingyenes szállítás? A 14 999, 15 000, 15 001 hármas nem véletlen. Ha a kódban `>=` helyett `>` lenne, a 14 999-es és a 15 001-es teszt akkor is zöld volna, csak a középső bukna el.
 
-        Assert.Equal(expectedShipping, quote.Shipping);
-    }
+```csharp
+[Theory]
+[InlineData(14999, 1490)]
+[InlineData(15000, 0)]
+[InlineData(15001, 0)]
+public void Calculate_FromFreeShippingLimit_ShippingIsFree(int subtotal, int expectedShipping)
+{
+    Quote quote = PriceCalculator.Calculate(subtotal, coupon: null, Today);
 
-    [Fact]
-    public void Calculate_WithCoupon_SubtractsDiscount()
-    {
-        Quote quote = PriceCalculator.Calculate(13970, CreateCoupon(), Today);
-
-        Assert.Equal(1397, quote.Discount);
-        Assert.Equal(14063, quote.Total);
-    }
-
-    [Fact]
-    public void Calculate_WhenDiscountDropsBelowLimit_ShippingIsNotFree()
-    {
-        Quote quote = PriceCalculator.Calculate(16000, CreateCoupon(), Today);
-
-        Assert.Equal(1490, quote.Shipping);
-    }
-
-    [Theory]
-    [InlineData(7999, 0)]
-    [InlineData(8000, 10)]
-    public void Calculate_BelowMinimum_CouponIsNotUsed(int subtotal, int expectedPercent)
-    {
-        Quote quote = PriceCalculator.Calculate(subtotal, CreateCoupon(), Today);
-
-        Assert.Equal(expectedPercent, quote.DiscountPercent);
-    }
-
-    [Fact]
-    public void Calculate_OnLastDay_CouponIsStillValid()
-    {
-        Quote quote = PriceCalculator.Calculate(10000, CreateCoupon(), new DateOnly(2027, 1, 31));
-
-        Assert.Null(quote.CouponProblem);
-        Assert.Equal(1000, quote.Discount);
-    }
-
-    [Fact]
-    public void Calculate_AfterLastDay_ReportsExpiredCoupon()
-    {
-        Quote quote = PriceCalculator.Calculate(10000, CreateCoupon(), new DateOnly(2027, 2, 1));
-
-        Assert.Equal("Ez a kupon már lejárt.", quote.CouponProblem);
-        Assert.Equal(0, quote.Discount);
-    }
+    Assert.Equal(expectedShipping, quote.Shipping);
 }
 ```
 
-Három dolgot nézz meg benne.
-
-**A határok.** A 14 999, 15 000, 15 001 hármas nem véletlen. Ha a kódban `>=` helyett `>` lenne, a 14 999-es és a 15 001-es teszt akkor is zöld volna, csak a középső bukna el.
-
-**A két szabály találkozása.** A `WhenDiscountDropsBelowLimit` esetben a 16 000 forintos kosár ingyen szállítást érne, de a kupon után csak 14 400 marad. Fizetni kell a szállítást, vagy sem? Ezt a tervben senki nem mondta ki, a teszt írásakor derül ki, hogy döntést igényel. Mi úgy döntöttünk: a ténylegesen fizetett összeg számít.
-
 **A saját kupon.** A teszt nem az adatbázis `TEA10` kuponját használja, hanem készít egyet, saját lejárattal. Így akkor is zöld marad, ha a boltban lecserélik a kupont.
+
+```csharp
+private static Coupon CreateCoupon() =>
+    new() { Code = "TEA10", Percent = 10, MinSubtotal = 8000, ValidUntil = new DateOnly(2027, 1, 31) };
+```
+
+**A két szabály találkozása.** A 16 000 forintos kosár ingyen szállítást érne, de a kupon után csak 14 400 marad. Fizetni kell a szállítást, vagy sem? Ezt a tervben senki nem mondta ki, a teszt írásakor derül ki, hogy döntést igényel. Mi úgy döntöttünk: a ténylegesen fizetett összeg számít.
+
+```csharp
+[Fact]
+public void Calculate_WhenDiscountDropsBelowLimit_ShippingIsNotFree()
+{
+    Quote quote = PriceCalculator.Calculate(16000, CreateCoupon(), Today);
+
+    Assert.Equal(1490, quote.Shipping);
+}
+```
+
+A maradék négy teszt ugyanígy épül fel: rendes kedvezmény, 8000 forintos alsó határ, a kupon utolsó napja és a rákövetkező nap. A teljes fájl: [`samples/webshop/MugShop.Tests/PriceCalculatorTests.cs`](samples/webshop/MugShop.Tests/PriceCalculatorTests.cs).
 
 Futtatás: **Test → Run All Tests**. A zöld eredmény önmagában még keveset ér, ezért rontsd el szándékosan: írd át a `PriceCalculator`-ban a `>=` jelet `>`-ra, és futtasd újra. Pontosan egy tesztnek kell elbuknia.
 
@@ -151,7 +119,7 @@ public sealed class OrderServiceTests : IDisposable
 
 Az xUnit minden teszthez új példányt készít az osztályból, ezért a konstruktor minden teszt előtt lefut, a `Dispose` pedig utána. A `:memory:` adatbázis addig él, amíg a kapcsolat nyitva van, ezért nyitjuk meg kézzel.
 
-A két legfontosabb teszt (a `CreateOrder` és a `GetStockAsync` segédmetódus a `webshop` mappában van):
+Öt teszt használja, a teljes fájl: [`samples/webshop/MugShop.Tests/OrderServiceTests.cs`](samples/webshop/MugShop.Tests/OrderServiceTests.cs). Ott van a `CreateOrder` és a `GetStockAsync` segédmetódus is. A két legfontosabb teszt:
 
 ```csharp
 [Fact]
@@ -246,7 +214,7 @@ A negatív darabszám a legtanulságosabb: ha a szerver elfogadná, a mínusz ö
 
 A 11. fejezetben a Playwright volt a főszereplő, a Selenium csak egy rövid példát kapott. Itt C#-ban írjuk a böngészős tesztet is, xUnittal, hogy minden egy megoldásban legyen.
 
-Új projekt: **xUnit Test Project**, a neve `MugShop.UiTests`. Azért külön, mert lassabb, és futó alkalmazás kell hozzá: nem akarod minden apró változtatás után lefuttatni. Két NuGet-csomag kell bele: `Selenium.WebDriver` és `Selenium.Support`. A `UnitTest1.cs` helyére itt a `ShopTests.cs` kerül, szintén a `webshop` mappából.
+Új projekt: **xUnit Test Project**, a neve `MugShop.UiTests`. Azért külön, mert lassabb, és futó alkalmazás kell hozzá: nem akarod minden apró változtatás után lefuttatni. Két NuGet-csomag kell bele: `Selenium.WebDriver` és `Selenium.Support`. A `UnitTest1.cs` helyére itt a `ShopTests.cs` kerül, szintén a mintából: [`samples/webshop/MugShop.UiTests/ShopTests.cs`](samples/webshop/MugShop.UiTests/ShopTests.cs).
 
 A teszt az Edge-et vezérli, mert az minden Windowson ott van. A hozzá illő vezérlőprogramot a Selenium az első futáskor magától letölti.
 
@@ -274,7 +242,7 @@ public ShopTests()
 ```
 
 ```csharp
-    public void Dispose() => driver.Dispose();
+public void Dispose() => driver.Dispose();
 ```
 
 A `BaseUrl` az **Angular** címe, nem az API-é. A portot írd át a sajátodra, az `angular.json`-ben találod. Az `AcceptInsecureCertificates` a fejlesztői tanúsítvány miatt kell. A `Dispose` akkor is bezárja a böngészőt, ha a teszt elbukik.
@@ -357,7 +325,7 @@ public void Checkout_InvalidPostalCode_ShowsMessage()
 }
 ```
 
-A másik két teszt a `webshop` mappában van: a keresés gépelés közben szűkíti a listát, és a kosár megmarad frissítés után.
+A másik két teszt a `ShopTests.cs`-ben van: a keresés gépelés közben szűkíti a listát, és a kosár megmarad frissítés után.
 
 **Futtatás.** Indítsd el a megoldást hibakeresés nélkül (**Ctrl+F5**), várd meg, amíg a bolt megnyílik, majd a Test Explorerben futtasd a `MugShop.UiTests` tesztjeit. Négy böngészőablak villan fel egymás után, és magától vásárol.
 

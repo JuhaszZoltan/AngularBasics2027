@@ -1,0 +1,37 @@
+<h1>Mit vinnél el?</h1>
+<p class="lead">Amit évente egyszer használsz, azt nem kell megvenned.</p>
+
+<app-item-filter class="d-block mb-4" [(query)]="query" [(category)]="category" />
+
+@if (message(); as text) {
+  <div class="alert alert-warning" role="alert">{{ text }}</div>
+}
+
+<!-- Három állapot: tölt, hiba, kész. Mindegyikhez tartozik valami, amit a felhasználó lát. -->
+@if (store.loading()) {
+  <p role="status">
+    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+    Töltöm a listát…
+  </p>
+} @else if (store.error()) {
+  <div class="alert alert-danger" role="alert">
+    <p>A kamra most nem érhető el. Próbáld meg egy perc múlva.</p>
+    <button type="button" class="btn btn-outline-danger" (click)="store.reload()">Újra</button>
+  </div>
+} @else {
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+    <!-- A track alapján ismeri fel az Angular, melyik kártya melyik tárgyé. -->
+    @for (item of visibleItems(); track item.id) {
+      <div class="col">
+        <app-item-card
+          [item]="item"
+          [busy]="busyId() === item.id"
+          (borrowed)="borrow($event)"
+          (returned)="giveBack($event)"
+        />
+      </div>
+    } @empty {
+      <p class="col">Ilyen tárgy nincs a kamrában.</p>
+    }
+  </div>
+}

@@ -30,6 +30,6 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 {{chapters}}
 
-**A letölthető fájlok.** A 7. fejezettől egy kis szerver is kell, a 13. fejezethez pedig ugyanez ASP.NET Core-ban. A 15. fejezethez a webshop fájljai kellenek. Mindegyik letölthető **AngularBasicsFiles2027** néven, a [legfrissebb kiadás](https://github.com/JuhaszZoltan/AngularBasics2027/releases/latest) oldaláról.
+**A mintakód.** Minden fejezet végállapota megvan teljes, megjegyzésekkel ellátott projektként a jegyzet [repójának `samples` mappájában](samples). A szövegben ezért csak az éppen magyarázott rész áll. Ha elakadsz, ezzel vesd össze a tiédet. Ugyanez letölthető **AngularBasicsFiles2027** néven a [legfrissebb kiadás](https://github.com/JuhaszZoltan/AngularBasics2027/releases/latest) oldaláról, a 7. fejezettől szükséges gyakorló szerverrel együtt.
 
 **Változatok.** A jegyzet az Angular **22.3**-as változatával készült. Minden kódrészlet lefordított, böngészőben kipróbált programból származik.

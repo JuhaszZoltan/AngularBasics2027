@@ -1,0 +1,5 @@
+<!-- Egyszerre csak az első hibát mutatjuk, és azt is csak akkor, ha a felhasználó már járt a
+     mezőben. -->
+@if (field()().touched() && field()().errors().at(0); as error) {
+  <p class="text-danger mb-0" role="alert">{{ error.message }}</p>
+}

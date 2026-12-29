@@ -5,6 +5,13 @@ desktop.ini
 # Fejlesztőeszközök
 node_modules/
 .vs/
+bin/
+obj/
+.angular/
+/samples/ch*/dist/
+test-results/
+playwright-report/
+/samples/ShareShedApi/wwwroot/
 *.user
 # A PDF és a kiadás fájljai a forrásból készülnek
 *.pdf

@@ -6,14 +6,14 @@ A 0–14. fejezetben egyetlen alkalmazás épül, a **Kölcsönkamra**: egy ház
 
 ![A Kölcsönkamra](img/ch05.png)
 
-**Verzió:** [0.16.0](https://github.com/JuhaszZoltan/AngularBasics2027/releases/tag/v0.16.0) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.16.1](https://github.com/JuhaszZoltan/AngularBasics2027/releases/tag/v0.16.1) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/AngularBasics2027/releases/latest
 
 A kiadás oldaláról letölthető:
 
 - a teljes jegyzet PDF-ben (`AngularBasicsNotes…`),
-- a gyakorló szerver és a webshop fájljai egy zipben (`AngularBasicsFiles…`): a szerver a 7. fejezettől kell, a webshop a 15.-hez.
+- a mintakód és a gyakorló szerver egy zipben (`AngularBasicsFiles…`): a szerver a 7. fejezettől kell.
 
 ## Fejezetek
 
@@ -37,7 +37,9 @@ A kiadás oldaláról letölthető:
 | 15 | [Webshop: Angular és ASP.NET Core együtt](15-webshop.md) | oldaltérkép, drótváz, ERD, SQLite, kosár, rendelés, készlet | lektorálásra vár |
 | 16 | [A webshop tesztelése](16-webshop-tests.md) | xUnit, Endpoints Explorer, Selenium | lektorálásra vár |
 
-A 7. fejezettől egy kis gyakorló szerver is kell: [server/server.mjs](server/server.mjs). Telepíteni nem kell hozzá semmit. A 13. fejezethez ugyanez ASP.NET Core-ban is megvan: [server/ShareShedApi](server/ShareShedApi) (.NET 10). A 15–16. fejezet fájljai: [webshop](webshop).
+**Mintakód:** minden fejezet végállapota megvan teljes, megjegyzésekkel ellátott projektként a [samples](samples) mappában. A 15–16. fejezet webshopja a [samples/webshop](samples/webshop).
+
+A 7. fejezettől egy kis gyakorló szerver is kell: [server/server.mjs](server/server.mjs). Telepíteni nem kell hozzá semmit. A 13. fejezethez ugyanez ASP.NET Core-ban is megvan: [samples/ShareShedApi](samples/ShareShedApi) (.NET 10).
 
 A jegyzet az Angular **22.3**-as változatával készült. Minden kódrészlet lefordított, böngészőben kipróbált programból származik.
 
@@ -47,8 +49,8 @@ A jegyzet az Angular **22.3**-as változatával készült. Minden kódrészlet l
 |---|---|
 | `00-….md` – `16-….md` | a fejezetek |
 | `img` | képernyőképek és ábrák |
-| `server` | a gyakorló szerver (`server.mjs`) és az ASP.NET Core-os változata (`ShareShedApi`) |
-| `webshop` | a 15–16. fejezet webshopjának fájljai |
+| `samples` | mintakód: a fejezetek végállapota, a gyakorló szerver ASP.NET Core-ban (`ShareShedApi`) és a webshop |
+| `server` | a gyakorló szerver (`server.mjs`) |
 | `tools` | a PDF elkészítése |
 
 ## A PDF elkészítése

@@ -160,8 +160,8 @@ describe('filterItems', () => {
 Futtasd: `ng test`.
 
 ```text
- Test Files  1 passed (1)
-      Tests  2 passed (2)
+Test Files  1 passed (1)
+     Tests  2 passed (2)
 ```
 
 ### Tud-e pirosat mutatni?
@@ -222,23 +222,45 @@ describe('ItemStore', () => {
   });
 
   afterEach(() => server.verify());
+```
 
-  it('induláskor letölti a listát', () => {
-    expect(store.items().length).toBe(2);
-    expect(store.availableCount()).toBe(2);
-  });
+A `beforeEach` minden teszt előtt lefut, így mindegyik **friss** tárolót kap. Az egyik teszt nem ronthatja el a másikat.
 
-  it('kölcsönzéskor szól a szervernek, és átveszi a válaszát', async () => {
-    const borrowing = store.borrow(1);
+| Sor | Mit csinál? |
+|---|---|
+| `provideHttpClientTesting()` | Az igazi hálózat helyére a hamis szervert teszi. |
+| `TestBed.inject(ItemStore)` | Mint az `inject` egy komponensben: elkéri a service-t. |
+| `TestBed.tick()` | Lefuttatja az Angular esedékes dolgait. A `httpResource` ekkor küldi el a kérését. |
+| `expectOne(cím)` | Ellenőrzi, hogy pontosan egy ilyen kérés várakozik, és a kezedbe adja. |
+| `flush(adat)` | Válaszol rá. |
+| `whenStable()` | Megvárja, amíg az Angular feldolgozza. |
+| `server.verify()` | Elbuktatja a tesztet, ha maradt olyan kérés, amelyre nem számítottál. |
 
-    const request = server.expectOne('/api/items/1/loan');
-    expect(request.request.method).toBe('POST');
-    request.flush(createItem({ id: 1, borrowedUntil: '2030-01-15T12:00:00Z' }));
-    await borrowing;
+Az első két teszt a rendes működést nézi:
 
-    expect(store.availableCount()).toBe(1);
-  });
+```ts
+it('induláskor letölti a listát', () => {
+  expect(store.items().length).toBe(2);
+  expect(store.availableCount()).toBe(2);
+});
 
+it('kölcsönzéskor szól a szervernek, és átveszi a válaszát', async () => {
+  const borrowing = store.borrow(1);
+
+  const request = server.expectOne('/api/items/1/loan');
+  expect(request.request.method).toBe('POST');
+  request.flush(createItem({ id: 1, borrowedUntil: '2030-01-15T12:00:00Z' }));
+  await borrowing;
+
+  expect(store.availableCount()).toBe(1);
+});
+```
+
+A kölcsönzésnél az `await` szándékosan **később** jön. Előbb elindítjuk (`const borrowing = …`), aztán a szerver válaszol, és csak utána várjuk meg. Ha rögtön az első sorban állna az `await`, a teszt örökké várna egy válaszra, amelyet a következő sorban adnánk meg.
+
+A harmadik azt, amit kézzel nehéz előidézni:
+
+```ts
   it('ha a szerver elutasítja, a lista nem változik', async () => {
     const borrowing = store.borrow(1);
 
@@ -254,20 +276,6 @@ describe('ItemStore', () => {
   });
 });
 ```
-
-A `beforeEach` minden teszt előtt lefut, így mindegyik **friss** tárolót kap. Az egyik teszt nem ronthatja el a másikat.
-
-| Sor | Mit csinál? |
-|---|---|
-| `provideHttpClientTesting()` | Az igazi hálózat helyére a hamis szervert teszi. |
-| `TestBed.inject(ItemStore)` | Mint az `inject` egy komponensben: elkéri a service-t. |
-| `TestBed.tick()` | Lefuttatja az Angular esedékes dolgait. A `httpResource` ekkor küldi el a kérését. |
-| `expectOne(cím)` | Ellenőrzi, hogy pontosan egy ilyen kérés várakozik, és a kezedbe adja. |
-| `flush(adat)` | Válaszol rá. |
-| `whenStable()` | Megvárja, amíg az Angular feldolgozza. |
-| `server.verify()` | Elbuktatja a tesztet, ha maradt olyan kérés, amelyre nem számítottál. |
-
-A kölcsönzésnél az `await` szándékosan **később** jön. Előbb elindítjuk (`const borrowing = …`), aztán a szerver válaszol, és csak utána várjuk meg. Ha rögtön az első sorban állna az `await`, a teszt örökké várna egy válaszra, amelyet a következő sorban adnánk meg.
 
 > **Tipikus hiba: `Expected one matching request…, found none`**
 >
@@ -300,7 +308,16 @@ describe('ItemCard', () => {
     await fixture.whenStable();
     card = fixture.nativeElement;
   });
+```
 
+- A `createComponent` létrehozza a kártyát, a `bindings` pedig ugyanaz, mint sablonban az `[item]="…"` és a `(borrowed)="…"`.
+- A **`vi.fn()`** egy függvény, amely nem csinál semmit, csak megjegyzi, hogyan hívták. Utána megkérdezhető: hányszor, mivel?
+- A `nativeElement` a kirajzolt HTML. Innentől ugyanaz a `querySelector`, mint bármelyik weboldalon.
+- A `provideRouter([])` a `routerLink` miatt kell. Nélküle ez fogad: `NG0201: No provider found for ActivatedRoute`.
+
+A három teszt:
+
+```ts
   it('kiírja a tárgy nevét', () => {
     expect(card.querySelector('h2')?.textContent).toContain('Projektor');
   });
@@ -319,11 +336,6 @@ describe('ItemCard', () => {
   });
 });
 ```
-
-- A `createComponent` létrehozza a kártyát, a `bindings` pedig ugyanaz, mint sablonban az `[item]="…"` és a `(borrowed)="…"`.
-- A **`vi.fn()`** egy függvény, amely nem csinál semmit, csak megjegyzi, hogyan hívták. Utána megkérdezhető: hányszor, mivel?
-- A `nativeElement` a kirajzolt HTML. Innentől ugyanaz a `querySelector`, mint bármelyik weboldalon.
-- A `provideRouter([])` a `routerLink` miatt kell. Nélküle ez fogad: `NG0201: No provider found for ActivatedRoute`.
 
 A harmadik teszt azt is megmutatja, hogy a kártya követi az adatot: a tárgy menet közben változik meg, nem új kártya készül.
 
@@ -358,24 +370,36 @@ describe('ItemList', () => {
 
     return { fixture, page: fixture.nativeElement as HTMLElement };
   }
+```
 
-  it('minden tárgyhoz kirajzol egy kártyát', async () => {
-    const { page } = await render();
+A `{ provide: ItemStore, useValue: store }` jelentése: ha valaki `ItemStore`-t kér, ezt az objektumot kapja. Elég annyit tudnia, amennyit a lista használ belőle.
 
-    expect(page.querySelectorAll('app-item-card').length).toBe(2);
-  });
+A lista és a szűrő együtt:
 
-  it('gépelésre szűkíti a listát', async () => {
-    const { fixture, page } = await render();
-    const searchBox = page.querySelector('input')!;
+```ts
+it('minden tárgyhoz kirajzol egy kártyát', async () => {
+  const { page } = await render();
 
-    searchBox.value = 'sát';
-    searchBox.dispatchEvent(new Event('input'));
-    await fixture.whenStable();
+  expect(page.querySelectorAll('app-item-card').length).toBe(2);
+});
 
-    expect(page.querySelectorAll('app-item-card').length).toBe(1);
-  });
+it('gépelésre szűkíti a listát', async () => {
+  const { fixture, page } = await render();
+  const searchBox = page.querySelector('input')!;
 
+  searchBox.value = 'sát';
+  searchBox.dispatchEvent(new Event('input'));
+  await fixture.whenStable();
+
+  expect(page.querySelectorAll('app-item-card').length).toBe(1);
+});
+```
+
+A gépelésnél a `value` beállítása önmagában kevés. A felhasználó gépelésekor a böngésző `input` eseményt is küld, az Angular arra figyel. Ezt a tesztben nekünk kell pótolni.
+
+Végül az ütközés:
+
+```ts
   it('elutasított kölcsönzésnél üzen, és frissíti a listát', async () => {
     store.borrow.mockRejectedValueOnce(
       new HttpErrorResponse({ status: 409, error: { title: 'Más elvitte.' } }),
@@ -391,15 +415,13 @@ describe('ItemList', () => {
 });
 ```
 
-A `{ provide: ItemStore, useValue: store }` jelentése: ha valaki `ItemStore`-t kér, ezt az objektumot kapja. Elég annyit tudnia, amennyit a lista használ belőle.
-
 A `mockRejectedValueOnce` a következő hívást hibával végződteti. Így egy `409`-es ütközés egyetlen sor, két böngészőablak helyett.
-
-A gépelésnél a `value` beállítása önmagában kevés. A felhasználó gépelésekor a böngésző `input` eseményt is küld, az Angular arra figyel. Ezt a tesztben nekünk kell pótolni.
 
 > **Vigyázz a hamis alkatrésszel!**
 >
 > A hamis tároló azt teszi, amit te gondolsz az igaziról. Ha az igazi `borrow` holnaptól mást csinál, ez a teszt zölden megy tovább. Ezért kell mellé az `ItemStore` saját tesztje, és néhány olyan is, amelyben **semmi** sem hamis. Az a következő fejezet.
+
+**A fejezet kész kódja:** [`samples/ch10`](samples/ch10).
 
 ## Ellenőrizd
 

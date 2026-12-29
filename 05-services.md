@@ -276,6 +276,8 @@ A felületek felépítéséről szólva sokszor előkerül a **modell–nézet�
 
 A nagy különbség, hogy a hagyományos MVC-ben a vezérlőnek kell szólnia a nézetnek, ha az adat változott. Itt ezt a kötések elintézik. Ezért az ilyen felépítést gyakran inkább MVVM-nek (Model–View–ViewModel) nevezik, WPF-ben és .NET MAUI-ban ezzel a névvel találkozol.
 
+**A fejezet kész kódja:** [`samples/ch05`](samples/ch05).
+
 ## Ellenőrizd
 
 | Mit csinálsz? | Mi az elvárt eredmény? |

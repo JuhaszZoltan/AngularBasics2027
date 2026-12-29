@@ -1,0 +1,32 @@
+<a routerLink="/">Vissza a listához</a>
+
+@if (itemResource.isLoading()) {
+  <p role="status">Töltöm az adatlapot…</p>
+} @else if (itemResource.hasValue()) {
+  <!-- Rövid név a blokkon belülre. -->
+  @let item = itemResource.value();
+
+  <h1 class="mt-3">{{ item.name }}</h1>
+  <p class="lead">{{ item.description }}</p>
+
+  <dl class="row">
+    <dt class="col-sm-3">Kategória</dt>
+    <dd class="col-sm-9">{{ categoryLabels[item.category] }}</dd>
+    <dt class="col-sm-3">Kaució</dt>
+    <dd class="col-sm-9">{{ item.deposit | number }} Ft</dd>
+    <dt class="col-sm-3">Állapot</dt>
+    <dd class="col-sm-9">
+      @if (item.borrowedUntil; as dueDate) {
+        Kölcsönadva, visszahozzák: {{ dueDate | date: 'mediumDate' }}
+      } @else {
+        Elvihető
+      }
+    </dd>
+  </dl>
+} @else if (itemResource.statusCode() === 404) {
+  <h1 class="mt-3">Nincs ilyen tárgy</h1>
+  <p>Lehet, hogy elírtad a címet, vagy a tárgy már nincs a kamrában.</p>
+} @else {
+  <h1 class="mt-3">Az adatlap most nem érhető el</h1>
+  <button type="button" class="btn btn-outline-danger" (click)="itemResource.reload()">Újra</button>
+}

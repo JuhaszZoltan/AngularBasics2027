@@ -301,6 +301,8 @@ Az `export` miatt más fájlok is importálhatják. A `CATEGORIES` tömb azért 
 
 A `playground` mappára nincs többé szükség, de meg is tarthatod kísérletezni. Az alkalmazásba nem kerül bele, mert az `src` mappán kívül van.
 
+**A fejezet kész kódja:** [`samples/ch02`](samples/ch02).
+
 ## Összefoglalás
 
 - A típus a név után áll: `deposit: number`. Ahol az értékből kiderül, elhagyható, a paramétereknél kötelező.

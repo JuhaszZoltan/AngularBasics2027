@@ -1,0 +1,32 @@
+import { expect, test } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Új tárgy' }).click();
+});
+
+test('üresen elküldve megmondja, mi hiányzik', async ({ page }) => {
+  await page.getByRole('button', { name: 'Felveszem' }).click();
+
+  await expect(page.getByText('Adj nevet a tárgynak.')).toBeVisible();
+  await expect(page).toHaveURL('/items/new');
+});
+
+test('felvétel után az új tárgy adatlapja nyílik meg', async ({ page }) => {
+  const name = `Csocsóasztal ${crypto.randomUUID()}`;
+
+  await page.getByLabel('Név').fill(name);
+  await page.getByLabel('Kategória').selectOption('Ünnep');
+  await page.getByLabel('Kaució (Ft)').fill('9000');
+  await page.getByRole('button', { name: 'Felveszem' }).click();
+
+  await expect(page.getByRole('heading', { name })).toBeVisible();
+  await expect(page.getByText('9 000 Ft')).toBeVisible();
+});
+
+test('foglalt névnél a mező alatt szól', async ({ page }) => {
+  await page.getByLabel('Név').fill('Gofrisütő');
+  await page.getByRole('button', { name: 'Felveszem' }).click();
+
+  await expect(page.getByText('Ilyen nevű tárgy már van a kamrában.')).toBeVisible();
+});

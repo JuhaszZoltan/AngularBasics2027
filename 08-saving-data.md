@@ -34,7 +34,7 @@ A `httpResource` magától küld kérést, amikor az oldalnak adat kell, és mag
 
 ## 8.2. Az `ItemStore` szól a szervernek
 
-Az `item-store.ts` új teljes tartalma:
+Az `item-store.ts` nagy része kicserélődik, ezért elölről vesszük végig. Az eleje a `HttpClient`-tel bővül:
 
 ```ts
 import { HttpClient, httpResource } from '@angular/common/http';
@@ -61,26 +61,44 @@ export class ItemStore {
   reload(): void {
     this.itemsResource.reload();
   }
+```
 
-  async borrow(id: number): Promise<Item> {
-    const item = await firstValueFrom(this.http.post<Item>(`/api/items/${id}/loan`, null));
-    this.replace(item);
+A `loading` is változott egy kicsit. Csak akkor igaz, ha tölt, **és** még nincs mit mutatni. Így egy frissítés közben nem tűnik el a lista az oldalról.
 
-    return item;
-  }
+A három művelet egy-egy kérés. A régi `borrow` és `giveBack` helyére:
 
-  async giveBack(id: number): Promise<Item> {
-    const item = await firstValueFrom(this.http.delete<Item>(`/api/items/${id}/loan`));
-    this.replace(item);
+```ts
+async borrow(id: number): Promise<Item> {
+  const item = await firstValueFrom(this.http.post<Item>(`/api/items/${id}/loan`, null));
+  this.replace(item);
 
-    return item;
-  }
+  return item;
+}
 
-  async remove(id: number): Promise<void> {
-    await firstValueFrom(this.http.delete<void>(`/api/items/${id}`));
-    this.change((items) => items.filter((item) => item.id !== id));
-  }
+async giveBack(id: number): Promise<Item> {
+  const item = await firstValueFrom(this.http.delete<Item>(`/api/items/${id}/loan`));
+  this.replace(item);
 
+  return item;
+}
+
+async remove(id: number): Promise<void> {
+  await firstValueFrom(this.http.delete<void>(`/api/items/${id}`));
+  this.change((items) => items.filter((item) => item.id !== id));
+}
+```
+
+Nézzük végig a `borrow` metódust:
+
+1. A `this.http.post<Item>(cím, törzs)` leírja a kérést. A kölcsönzéshez nem kell adatot küldeni, minden benne van a címben, ezért a törzs `null`.
+2. A `firstValueFrom` elküldi, az `await` megvárja a választ.
+3. A szerver visszaküldi a tárgyat, már a visszahozás dátumával. Ezt cseréljük be a listában.
+
+A 14 napos szabály eltűnt a kódból. A szerver tudja, meddig szól egy kölcsönzés, és nem jó, ha egy szabály két helyen él.
+
+A listát két segédmetódus írja át, a `setBorrowedUntil` helyén:
+
+```ts
   private replace(changed: Item): void {
     this.change((items) => items.map((item) => (item.id === changed.id ? changed : item)));
   }
@@ -96,17 +114,9 @@ export class ItemStore {
 }
 ```
 
-Nézzük végig a `borrow` metódust:
+A `replace` egyetlen tárgyat cserél ki. A `change` egy különleges esetre is figyel. Ha a lista még nem érkezett meg, nincs mit átírni benne, ilyenkor inkább az egészet újra lekéri.
 
-1. A `this.http.post<Item>(cím, törzs)` leírja a kérést. A kölcsönzéshez nem kell adatot küldeni, minden benne van a címben, ezért a törzs `null`.
-2. A `firstValueFrom` elküldi, az `await` megvárja a választ.
-3. A szerver visszaküldi a tárgyat, már a visszahozás dátumával. Ezt cseréljük be a listában.
-
-A 14 napos szabály eltűnt a kódból. A szerver tudja, meddig szól egy kölcsönzés, és nem jó, ha egy szabály két helyen él.
-
-A `change` egy különleges esetre is figyel. Ha a lista még nem érkezett meg, nincs mit átírni benne, ilyenkor inkább az egészet újra lekéri.
-
-A `loading` is változott egy kicsit. Csak akkor igaz, ha tölt, **és** még nincs mit mutatni. Így egy frissítés közben nem tűnik el a lista az oldalról.
+Az egész fájl egyben: [`samples/ch08/src/app/item-store.ts`](samples/ch08/src/app/item-store.ts).
 
 > **Tipikus hiba: a kérés, amely sosem indul el**
 >
@@ -116,7 +126,7 @@ A `loading` is változott egy kicsit. Csak akkor igaz, ha tölt, **és** még ni
 >
 > Ez a sor önmagában **nem csinál semmit**. Nincs hibaüzenet, a szerver termináljában sem jelenik meg semmi. A `HttpClient` által visszaadott `Observable` olyan, mint egy kitöltött, de fel nem adott csekk. Csak akkor indul el, ha valaki várja az eredményt: a `firstValueFrom` vagy a `subscribe`. Ha egy gomb „nem működik”, először a szerver terminálját nézd meg: megérkezett egyáltalán a kérés?
 
-> **Más kódokban** gyakran ezt látod: `this.http.post(…).subscribe((item) => …)`. Az `Observable` az RxJS nevű könyvtárból jön, és időben több értéket is tud adni. Egy HTTP-kérésnek egyetlen válasza van, ahhoz elég az ismerős `await`. Az RxJS-ről az A függelékben olvashatsz.
+> **Más kódokban** gyakran ezt látod: `this.http.post(…).subscribe((item) => …)`. Az `Observable` az RxJS nevű könyvtárból jön, és időben több értéket is tud adni. Egy HTTP-kérésnek egyetlen válasza van, ahhoz elég az ismerős `await`.
 
 ## 8.3. Ha a szerver nemet mond
 
@@ -262,26 +272,37 @@ export class ItemDetail {
   protected readonly categoryLabels = CATEGORY_LABELS;
   protected readonly busy = signal(false);
   protected readonly message = signal<string | null>(null);
+```
 
-  protected async borrow(item: Item): Promise<void> {
-    await this.run(async () => this.itemResource.set(await this.store.borrow(item.id)));
+Az adatlapnak saját lekérése van, ezért a szervertől kapott friss tárgyat ide is be kell tenni: `itemResource.set(…)`. A listát és a fejlécet az `ItemStore` már rendezte. A három művelet:
+
+```ts
+protected async borrow(item: Item): Promise<void> {
+  await this.run(async () => this.itemResource.set(await this.store.borrow(item.id)));
+}
+
+protected async giveBack(item: Item): Promise<void> {
+  await this.run(async () => this.itemResource.set(await this.store.giveBack(item.id)));
+}
+
+protected async remove(item: Item): Promise<void> {
+  if (!confirm(`Biztosan törlöd? ${item.name}`)) {
+    return;
   }
 
-  protected async giveBack(item: Item): Promise<void> {
-    await this.run(async () => this.itemResource.set(await this.store.giveBack(item.id)));
-  }
+  await this.run(async () => {
+    await this.store.remove(item.id);
+    await this.router.navigateByUrl('/');
+  });
+}
+```
 
-  protected async remove(item: Item): Promise<void> {
-    if (!confirm(`Biztosan törlöd? ${item.name}`)) {
-      return;
-    }
+- Törlés után nincs mit mutatni, ezért kódból lépünk vissza a listára. Erre való a **`Router`** és a `navigateByUrl`.
+- A `confirm` a böngésző beépített kérdése. Törlés előtt mindig kérdezz, vagy adj lehetőséget a visszavonásra.
 
-    await this.run(async () => {
-      await this.store.remove(item.id);
-      await this.router.navigateByUrl('/');
-    });
-  }
+A `run` ugyanazt a keretet adja köréjük, mint a listánál: foglalt gomb, üzenet, elutasításkor friss adat.
 
+```ts
   private async run(action: () => Promise<void>): Promise<void> {
     this.busy.set(true);
     this.message.set(null);
@@ -299,10 +320,6 @@ export class ItemDetail {
   }
 }
 ```
-
-- Az adatlapnak saját lekérése van, ezért a szervertől kapott friss tárgyat ide is be kell tenni: `itemResource.set(…)`. A listát és a fejlécet az `ItemStore` már rendezte.
-- Törlés után nincs mit mutatni, ezért kódból lépünk vissza a listára. Erre való a **`Router`** és a `navigateByUrl`.
-- A `confirm` a böngésző beépített kérdése. Törlés előtt mindig kérdezz, vagy adj lehetőséget a visszavonásra.
 
 Az `item-detail.html`-ben a „Vissza a listához” hivatkozás alá:
 
@@ -342,6 +359,8 @@ A `</dl>` után pedig a gombok:
 ```
 
 Kölcsönadott tárgynál nincs **Törlés** gomb, mert a szerver úgysem engedné. A gomb elrejtése csak udvariasság: a szabályt a szerver tartatja be. A böngészőben futó kódot bárki átírhatja, és a szervernek kérést Angular nélkül is lehet küldeni.
+
+**A fejezet kész kódja:** [`samples/ch08`](samples/ch08).
 
 ## Ellenőrizd
 

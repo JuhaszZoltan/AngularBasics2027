@@ -305,6 +305,8 @@ Ha kipróbálnád: `npm install --save-dev selenium-webdriver`, majd futó alkal
 
 Az első sor különbsége okozza a Selenium leghíresebb hibáját. Ha a megtalált gombot eltárolod, és az Angular közben újrarajzolja a kártyát, a következő műveletnél `StaleElementReferenceError` a válasz: a hivatkozásod egy olyan elemre mutat, amely már nincs az oldalon. A védekezés: változás után mindig keresd meg újra, ahogy a fenti kód a `returnButton`-nal teszi.
 
+**A fejezet kész kódja:** [`samples/ch11`](samples/ch11).
+
 ## Ellenőrizd
 
 | Mit csinálsz? | Mi az elvárt eredmény? |

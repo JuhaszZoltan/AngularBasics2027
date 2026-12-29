@@ -1,0 +1,74 @@
+<main class="container py-4">
+  <h1>{{ title() }}</h1>
+  <p class="lead">Amit évente egyszer használsz, azt nem kell megvenned.</p>
+  <p>Elvihető: {{ availableCount() }} / {{ items().length }}</p>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-5">
+      <input
+        #searchBox
+        type="search"
+        class="form-control"
+        placeholder="Mit keresel?"
+        aria-label="Keresés"
+        [value]="query()"
+        (input)="query.set(searchBox.value)"
+      />
+    </div>
+    <div class="col-md-7">
+      <div class="btn-group flex-wrap" role="group" aria-label="Szűrés kategóriára">
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          [class.active]="category() === null"
+          (click)="category.set(null)"
+        >
+          Mind
+        </button>
+        @for (option of categories; track option) {
+          <button
+            type="button"
+            class="btn btn-outline-primary"
+            [class.active]="category() === option"
+            (click)="category.set(option)"
+          >
+            {{ categoryLabels[option] }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+    <!-- A track alapján ismeri fel az Angular, melyik kártya melyik tárgyé. -->
+    @for (item of visibleItems(); track item.id) {
+      <div class="col">
+        <div class="card h-100" [class.bg-body-secondary]="item.borrowedUntil !== null">
+          <div class="card-body">
+            <h2 class="card-title h5">{{ item.name }}</h2>
+            <p class="card-subtitle text-body-secondary mb-2">
+              {{ categoryLabels[item.category] }}
+            </p>
+            <p class="card-text">Kaució: {{ item.deposit | number }} Ft</p>
+
+            @if (item.borrowedUntil) {
+              <p>
+                Visszahozzák:
+                <span class="text-nowrap">{{ item.borrowedUntil | date: 'mediumDate' }}</span>
+              </p>
+              <button type="button" class="btn btn-outline-secondary" (click)="giveBack(item.id)">
+                Visszahozták
+              </button>
+            } @else {
+              <button type="button" class="btn btn-primary" (click)="borrow(item.id)">
+                Kölcsönveszem
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <p class="col">Ilyen tárgy nincs a kamrában.</p>
+    }
+  </div>
+</main>
